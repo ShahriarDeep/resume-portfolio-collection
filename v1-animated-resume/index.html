@@ -119,6 +119,8 @@ h2{font-size:15pt;margin-bottom:8px}.card{padding:10px 0;border:0;border-bottom:
 
 @media screen{.hero{background:linear-gradient(135deg,#2bb3a318,transparent 70%);padding-block:clamp(45px,8vw,110px)}.card{border-radius:22px}.hero h1{letter-spacing:-.055em}}
 @media print{@page{size:A4;margin:13mm 15mm}html,body{print-color-adjust:exact;-webkit-print-color-adjust:exact}.hero{background:#e7f5f2!important;border-top:5pt solid #087f78;padding:12pt!important;margin-bottom:10pt}.hero h1{color:#1f2a44;font-family:Georgia,serif;font-size:30pt}h2{color:#087f78;border-bottom:1.5pt solid #087f78;padding-bottom:4pt}.card,.job{background:#f0f7f6!important;border-left:2pt solid #087f78;padding:8pt!important;margin-bottom:7pt}.chip{background:#e7f5f2!important;color:#1f2a44}}
+
+@media print{#resume-pdf-options{display:none!important}html[data-pdf-layout="ats"] body,html[data-pdf-layout="ats"] body *{color:#111!important;background:transparent!important;box-shadow:none!important;text-shadow:none!important}html[data-pdf-layout="ats"] .hero,html[data-pdf-layout="ats"] .job,html[data-pdf-layout="ats"] .card,html[data-pdf-layout="ats"] .chip{border:0!important;border-radius:0!important;padding:3pt 0!important}html[data-pdf-layout="ats"] h2{border-bottom:1px solid #999!important}html[data-pdf-layout="ats"] h1,html[data-pdf-layout="ats"] h2{font-family:Arial,sans-serif!important}}
 </style>
 </head>
 <body>
@@ -238,7 +240,7 @@ const cur=$('#cur');addEventListener('mousemove',e=>{cur.style.transform=`transl
 const hot=e.target.closest('a,button');cur.style.background=hot?'rgba(255,122,107,.25)':'transparent'});
 // theme + pdf
 $('#theme').onclick=()=>{const r=document.documentElement,d=getComputedStyle(r).getPropertyValue('--bg').trim()==='#121a2d';r.dataset.theme=d?'light':'dark'};
-$('#pdf').onclick=()=>{$$('.rv').forEach(e=>e.classList.add('in'));$$('.bar i').forEach(b=>b.style.width=b.dataset.w+'%');setTimeout(()=>print(),150)};
+$('#pdf').onclick=()=>{$$('.rv').forEach(e=>e.classList.add('in'));$$('.bar i').forEach(b=>b.style.width=b.dataset.w+'%');setTimeout(()=>chooseResumePDF(),150)};
 // router (hash)
 let imgs=[],k=0;
 function route(){const h=location.hash.slice(1),j=D.jobs.find(x=>'work-'+x.id===h);
@@ -258,6 +260,7 @@ $('#lb .x').onclick=()=>$('#lb').classList.remove('on');$('#lb .p').onclick=()=>
 addEventListener('keydown',e=>{if(!$('#lb').classList.contains('on'))return;if(e.key==='Escape')$('#lb').classList.remove('on');if(e.key==='ArrowLeft')show(k-1);if(e.key==='ArrowRight')show(k+1)});
 let tx=0;$('#lb').addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
 $('#lb').addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)show(k+(d<0?1:-1))});
+function chooseResumePDF(){const old=document.getElementById('resume-pdf-options');if(old){old.showModal();return}const d=document.createElement('dialog');d.id='resume-pdf-options';d.setAttribute('aria-labelledby','pdf-title');d.style.cssText='max-width:440px;width:calc(100% - 32px);border:1px solid #cbd5e1;border-radius:20px;padding:24px;background:#fff;color:#172b3a;box-shadow:0 24px 80px #0004';d.innerHTML='<h2 id="pdf-title" style="margin:0 0 12px;font:600 26px Georgia">Download your resume</h2><p>Choose a print layout. Your browser will show a preview before saving as PDF.</p><form method="dialog"><label style="display:block;padding:12px;border:1px solid #ddd;border-radius:10px;margin:8px 0"><input type="radio" name="pdf-layout" value="premium" checked> Premium colour — designed A4 resume</label><label style="display:block;padding:12px;border:1px solid #ddd;border-radius:10px;margin:8px 0"><input type="radio" name="pdf-layout" value="ats"> ATS-friendly — simple monochrome</label><p style="font-size:12px">For colour, enable Background graphics in your print settings. Select Save as PDF as the destination.</p><button value="cancel">Cancel</button> <button value="print">Preview &amp; save</button></form>';document.body.append(d);d.addEventListener('close',()=>{if(d.returnValue!=='print')return;document.documentElement.dataset.pdfLayout=d.querySelector('input:checked').value;requestAnimationFrame(()=>requestAnimationFrame(()=>window.print()))});d.showModal()}
 </script>
 </body>
 </html>
