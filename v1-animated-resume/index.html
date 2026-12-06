@@ -116,6 +116,19 @@ h2{font-size:15pt;margin-bottom:8px}.card{padding:10px 0;border:0;border-bottom:
 .wrap{max-width:none;padding:0}.job::before{display:none}.tl{padding:0}.tl .ln{display:none}
 .chip{background:#eee;border:1px solid #ccc}
 }
+
+@media screen{.hero{background:linear-gradient(135deg,#2bb3a318,transparent 70%);padding-block:clamp(45px,8vw,110px)}.card{border-radius:22px}.hero h1{letter-spacing:-.055em}}
+@media print{@page{size:A4;margin:13mm 15mm}html,body{print-color-adjust:exact;-webkit-print-color-adjust:exact}.hero{background:#e7f5f2!important;border-top:5pt solid #087f78;padding:12pt!important;margin-bottom:10pt}.hero h1{color:#1f2a44;font-family:Georgia,serif;font-size:30pt}h2{color:#087f78;border-bottom:1.5pt solid #087f78;padding-bottom:4pt}.card,.job{background:#f0f7f6!important;border-left:2pt solid #087f78;padding:8pt!important;margin-bottom:7pt}.chip{background:#e7f5f2!important;color:#1f2a44}}
+
+@media print{#resume-pdf-options{display:none!important}html[data-pdf-layout="ats"] body,html[data-pdf-layout="ats"] body *{color:#111!important;background:transparent!important;box-shadow:none!important;text-shadow:none!important}html[data-pdf-layout="ats"] .hero,html[data-pdf-layout="ats"] .job,html[data-pdf-layout="ats"] .card,html[data-pdf-layout="ats"] .chip{border:0!important;border-radius:0!important;padding:3pt 0!important}html[data-pdf-layout="ats"] h2{border-bottom:1px solid #999!important}html[data-pdf-layout="ats"] h1,html[data-pdf-layout="ats"] h2{font-family:Arial,sans-serif!important}}
+
+@media screen{.hero .wrap{gap:clamp(24px,6vw,90px)}.hero h1{font-size:clamp(46px,8vw,100px);line-height:1}.ring{box-shadow:0 18px 60px #2bb3a330}.job{border-radius:18px;padding:22px}.card{border-radius:22px}.tl{border-radius:24px}section{padding-block:clamp(36px,6vw,80px)}}
+@media screen and (max-width:650px){.hero .wrap{grid-template-columns:1fr}.hero h1{font-size:clamp(42px,12vw,70px)}.job{padding:16px}}
+
+@media print{html[data-pdf-layout="compact"] main,html[data-pdf-layout="compact"] #home{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,.65fr);column-gap:12pt;align-items:start}html[data-pdf-layout="compact"] .hero,html[data-pdf-layout="compact"] #experience,html[data-pdf-layout="compact"] #projects{grid-column:1/-1}html[data-pdf-layout="compact"] .section,html[data-pdf-layout="compact"] #home>section{min-width:0;padding:6pt 0}html[data-pdf-layout="compact"] .card,html[data-pdf-layout="compact"] .job{padding:5pt 7pt!important;margin-bottom:5pt}html[data-pdf-layout="compact"] h2{break-after:avoid}html[data-pdf-layout="compact"] p,html[data-pdf-layout="compact"] li{orphans:2;widows:2}}
+
+/* QA: reduce unnecessary print whitespace without clipping content */
+@media print{@page{size:A4;margin:12mm 14mm}html body{font-size:10pt!important;line-height:1.28!important}html body .hero{padding:8pt!important;margin:0 0 5pt!important;min-height:0!important}html body .hero h1{font-size:25pt!important}html body .section,html body #home>section{padding:4pt 0!important;margin:0!important}html body h2{font-size:13pt!important;margin:0 0 4pt!important;break-after:avoid!important;page-break-after:avoid!important}html body h3{margin:0 0 2pt!important;font-size:11pt!important}html body .card,html body .job{padding:4pt 6pt!important;margin:0 0 4pt!important}html body p,html body ul{margin-block:3pt!important}html body .grid{gap:4pt!important}html body .chip{padding:1pt 3pt!important}html body .stats{margin:3pt 0!important;padding:3pt!important}html[data-pdf-layout="ats"] body *{color:#111!important;border-color:#999!important}html[data-pdf-layout="ats"] body .hero h1,html[data-pdf-layout="ats"] body .section h2{color:#111!important;font-family:Arial,sans-serif!important}html[data-pdf-layout="ats"] body .ring{display:none!important}}
 </style>
 </head>
 <body>
@@ -235,7 +248,7 @@ const cur=$('#cur');addEventListener('mousemove',e=>{cur.style.transform=`transl
 const hot=e.target.closest('a,button');cur.style.background=hot?'rgba(255,122,107,.25)':'transparent'});
 // theme + pdf
 $('#theme').onclick=()=>{const r=document.documentElement,d=getComputedStyle(r).getPropertyValue('--bg').trim()==='#121a2d';r.dataset.theme=d?'light':'dark'};
-$('#pdf').onclick=()=>{$$('.rv').forEach(e=>e.classList.add('in'));$$('.bar i').forEach(b=>b.style.width=b.dataset.w+'%');setTimeout(()=>print(),150)};
+$('#pdf').onclick=()=>{$$('.rv').forEach(e=>e.classList.add('in'));$$('.bar i').forEach(b=>b.style.width=b.dataset.w+'%');setTimeout(()=>chooseResumePDF(),150)};
 // router (hash)
 let imgs=[],k=0;
 function route(){const h=location.hash.slice(1),j=D.jobs.find(x=>'work-'+x.id===h);
@@ -255,6 +268,37 @@ $('#lb .x').onclick=()=>$('#lb').classList.remove('on');$('#lb .p').onclick=()=>
 addEventListener('keydown',e=>{if(!$('#lb').classList.contains('on'))return;if(e.key==='Escape')$('#lb').classList.remove('on');if(e.key==='ArrowLeft')show(k-1);if(e.key==='ArrowRight')show(k+1)});
 let tx=0;$('#lb').addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
 $('#lb').addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)show(k+(d<0?1:-1))});
+function chooseResumePDF(){const old=document.getElementById('resume-pdf-options');if(old){old.showModal();return}const d=document.createElement('dialog');d.id='resume-pdf-options';d.setAttribute('aria-labelledby','pdf-title');d.style.cssText='max-width:440px;width:calc(100% - 32px);border:1px solid #cbd5e1;border-radius:20px;padding:24px;background:#fff;color:#172b3a;box-shadow:0 24px 80px #0004';d.innerHTML='<h2 id="pdf-title" style="margin:0 0 12px;font:600 26px Georgia">Download your resume</h2><p>Choose a print layout. Your browser will show a preview before saving as PDF.</p><form method="dialog"><label style="display:block;padding:12px;border:1px solid #ddd;border-radius:10px;margin:8px 0"><input type="radio" name="pdf-layout" value="premium" checked> Premium colour — designed A4 resume</label><label style="display:block;padding:12px;border:1px solid #ddd;border-radius:10px;margin:8px 0"><input type="radio" name="pdf-layout" value="ats"> ATS-friendly — simple monochrome</label><label style="display:block;padding:12px;border:1px solid #ddd;border-radius:10px;margin:8px 0"><input type="radio" name="pdf-layout" value="compact"> Compact professional — two-column sections</label><p style="font-size:12px">For colour, enable Background graphics in your print settings. Select Save as PDF as the destination.</p><button value="cancel">Cancel</button> <button value="print">Preview &amp; save</button></form>';document.body.append(d);d.addEventListener('close',()=>{if(d.returnValue!=='print')return;document.documentElement.dataset.pdfLayout=d.querySelector('input:checked').value;requestAnimationFrame(()=>requestAnimationFrame(()=>window.print()))});d.showModal()}
+
+function buildPrintResume(){
+ const hero=document.querySelector('.hero');if(!hero||!hero.querySelector('h1'))return;
+ document.getElementById('dedicated-resume')?.remove();
+ const root=document.createElement('article');root.id='dedicated-resume';
+ const head=document.createElement('header');root.append(head);
+ const add=(parent,tag,value)=>{if(!value)return;const el=document.createElement(tag);el.textContent=value;parent.append(el);return el};
+ add(head,'h1',hero.querySelector('h1').textContent);
+ add(head,'h2',hero.querySelector('.role')?.getAttribute('aria-label')||hero.querySelector('.role')?.textContent);
+ add(head,'p',hero.querySelector('.meta,.contacts')?.innerText);
+ 
+ add(head,'p',hero.querySelector('p:not(.sample)')?.textContent);
+ const body=document.createElement('div');body.className='resume-body';root.append(body);
+ const source=document.querySelector('#home');
+ if(!source)return;
+ for(const sec of source.querySelectorAll('section[id]')){
+ if(sec.matches('.pdf-hidden,.web-hidden,.page-hidden')||sec.id==='contact'||sec.id==='journal')continue;
+ const clone=sec.cloneNode(true);clone.dataset.section=sec.id;
+ clone.querySelectorAll('.no-print,.noprint,.more,.arrow,.logo,.meter,.project-art,.eyebrow,.ln,button,img,svg').forEach(e=>{if(e.matches('.job .eyebrow'))return;e.remove()});
+ clone.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));clone.removeAttribute('id');
+ clone.querySelectorAll('a').forEach(a=>a.removeAttribute('href'));
+ body.append(clone);
+ }
+ root.style.setProperty('--resume-accent',"#087f78");
+ root.style.setProperty('--resume-tint',"#e7f5f2");
+ 
+ document.body.append(root);
+}
+window.addEventListener('beforeprint',buildPrintResume);
+const dedicatedStyle=document.createElement('style');dedicatedStyle.textContent=`#dedicated-resume{display:none}@media print{body:has(>#dedicated-resume)>:not(#dedicated-resume){display:none!important}html body #dedicated-resume{display:block!important;font:10pt/1.25 Arial,sans-serif!important;color:#222!important}#dedicated-resume header{background:var(--resume-tint)!important;border-top:4pt solid var(--resume-accent);padding:8pt 10pt;margin-bottom:6pt}#dedicated-resume header h1{font:700 25pt/1.1 var(--resume-heading,Georgia),serif!important;color:var(--resume-accent)!important;margin:0!important}#dedicated-resume header h2{font:700 12pt Arial!important;border:0!important}#dedicated-resume section{padding:3pt 0!important;margin:0!important;break-inside:auto!important}#dedicated-resume section h2{font:700 12pt Arial!important;color:var(--resume-accent)!important;border-bottom:1pt solid var(--resume-accent);break-after:avoid!important}#dedicated-resume .wrap,#dedicated-resume .grid,#dedicated-resume .timeline,#dedicated-resume .tl,#dedicated-resume .sk,#dedicated-resume .two{display:block!important;padding:0!important;margin:0!important;max-width:none!important}#dedicated-resume .card,#dedicated-resume .job{display:block!important;background:transparent!important;border:0!important;padding:2pt 0!important;margin:0 0 2pt!important;break-inside:avoid}#dedicated-resume .job .eyebrow{display:block!important;font-weight:bold}#dedicated-resume .jobdate{display:block!important}#dedicated-resume .chip{display:inline!important;border:0!important;background:transparent!important}#dedicated-resume .skillrow{display:inline-flex!important;gap:3pt;margin-right:8pt}html[data-pdf-layout="compact"] #dedicated-resume .resume-body{display:grid;grid-template-columns:1.4fr 1fr;gap:0 12pt;align-items:start}html[data-pdf-layout="compact"] #dedicated-resume [data-section="experience"]{grid-column:1/-1}html[data-pdf-layout="ats"] #dedicated-resume *{color:#111!important;background:transparent!important;border-color:#999!important}html[data-pdf-layout="ats"] #dedicated-resume header{border:0!important;padding:0!important}html[data-pdf-layout="ats"] #dedicated-resume header h1{font-family:Arial!important}}`;document.head.append(dedicatedStyle);
 </script>
 </body>
 </html>
