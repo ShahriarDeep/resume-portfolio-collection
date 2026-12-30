@@ -16,7 +16,7 @@ node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"
 Paste the generated value after BETTER_AUTH_SECRET= in .env. Generate another independent value for INVITE_CODE and share only that code with members. Set BETTER_AUTH_URL to the exact browser origin without a trailing slash. For local use keep http://localhost:3000. Leave optional variables empty. Never commit .env.
 
 ```sh
-npm install
+npm ci
 npm run dev
 ```
 

@@ -17,14 +17,10 @@ jobs:
         run: |
           echo "BETTER_AUTH_SECRET=$(openssl rand -hex 32)" >> "$GITHUB_ENV"
           echo "INVITE_CODE=$(openssl rand -hex 16)" >> "$GITHUB_ENV"
-      - run: npm install
+      - run: npm ci
       - run: npm audit --omit=dev --audit-level=high
       - run: npm run check
-      - run: |
-          npx prettier --write app tests *.ts *.mjs
-          node -e "for(const file of require('child_process').execSync('git ls-files app tests *.ts *.mjs').toString().trim().split('\\n')) console.log('FORMAT'+JSON.stringify([file,require('fs').readFileSync(file,'utf8')]))"
       - run: npm run build
-      - run: npx playwright install --with-deps chromium
       - run: npm test
     env:
       BETTER_AUTH_URL: http://localhost:3000
@@ -38,18 +34,5 @@ jobs:
         run: |
           docker run -d --name studio -p 127.0.0.1:3000:3000 -e BETTER_AUTH_URL=http://localhost:3000 -e BETTER_AUTH_SECRET="$(openssl rand -hex 32)" -e INVITE_CODE="$(openssl rand -hex 16)" -v folio-data:/app/data folio
           trap 'docker logs studio' EXIT
-          curl --retry 10 --retry-connrefused --retry-delay 2 -fsS http://localhost:3000/api/studio | grep '"rows":null'
+          curl --retry 10 --retry-all-errors --retry-delay 2 -fsS http://localhost:3000/api/studio | grep '"rows":null'
           docker exec studio test -f /app/data/folio.sqlite
-  manifest:
-    strategy:
-      matrix:
-        part: [0, 1, 2]
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-node@v6
-        with:
-          node-version: '22'
-      - run: npm install --package-lock-only --ignore-scripts
-      - run: |
-          node -e "let lock=JSON.stringify(require('./package-lock.json'));const n=Math.ceil(lock.length/3),start=n*${{ matrix.part }};lock=lock.slice(start,start+n);for(let i=0;i<lock.length;i+=4000)console.log('LOCKDATA'+JSON.stringify(lock.slice(i,i+4000)))"

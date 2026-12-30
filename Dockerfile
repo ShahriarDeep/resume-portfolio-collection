@@ -1,10 +1,10 @@
 FROM node:22-bookworm-slim AS builder
 WORKDIR /app
 COPY package*.json ./
-RUN apt-get update && apt-get install -y --no-install-recommends python3 make g++ ca-certificates && npm install
+RUN apt-get update && apt-get install -y --no-install-recommends python3 make g++ ca-certificates && npm ci
 COPY . .
 ENV NEXT_TELEMETRY_DISABLED=1
-RUN npm run build
+RUN CONTAINER_BUILD=1 npm run build
 FROM node:22-bookworm-slim
 ENV NODE_ENV=production HOSTNAME=0.0.0.0 PORT=3000 NEXT_TELEMETRY_DISABLED=1
 WORKDIR /app
