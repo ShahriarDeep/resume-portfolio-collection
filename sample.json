@@ -1,10 +1,506 @@
 {
-  "name": "Shams Nasif",
+  "label": "Shams Mohammad Nasif",
+  "name": "Shams Mohammad Nasif",
+  "title": "Communication & Research | Public Sector & NGO Background | Project & Event Support | International & Multicultural Engagement",
+  "type": "Experienced",
+  "email": "",
+  "phone": "",
+  "photo": "",
+  "location": "Oulu, North Ostrobothnia, Finland",
+  "github": "",
   "linkedin": "https://www.linkedin.com/in/shams-nasif",
-  "jobs": [],
-  "settings": {
-    "accent": "#58e3ca",
-    "theme": "dark",
-    "fields": { "email": false, "phone": false, "github": false, "location": false }
-  }
+  "show": [
+    "location",
+    "linkedin"
+  ],
+  "design": "Orbit",
+  "accent": "#58e3ca",
+  "font": "Arial",
+  "gap": 24,
+  "dark": true,
+  "split": false,
+  "motion": true,
+  "details": true,
+  "navigation": true,
+  "sections": [
+    {
+      "kind": "Summary",
+      "title": "Summary",
+      "hidden": false,
+      "items": [
+        {
+          "title": "",
+          "role": "",
+          "date": "",
+          "text": "I work across public communication, field research and community projects. In Oulu, I helped the city reach residents through events, social media and the Save the Bothnian Bay campaign. In Bangladesh, I interviewed communities, analysed survey data and prepared reports for development projects.\n\nI hold a master’s degree in Education and Globalisation from the University of Oulu and studied political science at the University of Dhaka. I’m studying Finnish through kotoutumiskoulutus in Oulu and looking for roles in communications, project coordination, education and international cooperation, particularly in the public and nonprofit sectors.",
+          "results": "",
+          "tools": "",
+          "link": "",
+          "video": "",
+          "hidden": false,
+          "files": [],
+          "visible": []
+        }
+      ]
+    },
+    {
+      "kind": "Experience",
+      "title": "Experience",
+      "hidden": false,
+      "items": [
+        {
+          "title": "Oulu Chamber of Commerce · Oulun kauppakamari",
+          "role": "Office Intern · Toimistoharjoittelija",
+          "date": "November 2026 · Oulu, Finland",
+          "text": "Compiled mailing lists, updated presentation materials and attended stakeholder events during a four-week Finnish language placement.",
+          "results": "I shadowed internal meetings and steering group sessions to learn how the Chamber works with its partners. I practised Finnish in daily assignments and conversations with colleagues.",
+          "tools": "",
+          "link": "",
+          "video": "",
+          "hidden": false,
+          "files": [],
+          "visible": []
+        },
+        {
+          "title": "City of Oulu · Oulun kaupunki",
+          "role": "Office Intern · Toimistoharjoittelija",
+          "date": "August 2026 · Oulu, Finland",
+          "text": "Helped organise Pelasta Perämeri and other public events. Updated the city’s website and social media and coordinated with event partners.",
+          "results": "During this four-week integration programme placement, I supported seminar arrangements and used Finnish in daily conversations with the city’s administration team.",
+          "tools": "",
+          "link": "",
+          "video": "",
+          "hidden": false,
+          "files": [],
+          "visible": []
+        },
+        {
+          "title": "City of Oulu · Oulun kaupunki",
+          "role": "Office Trainee · Communications",
+          "date": "May 2024 – July 2024 · Oulu, Finland",
+          "text": "Created newsletter, website and social media content. Worked with city departments to coordinate public messages and plan events.",
+          "results": "I researched audience engagement to inform communication plans and supported Pelasta Perämeri, a campaign encouraging residents and organisations to protect the Bothnian Bay ecosystem.",
+          "tools": "",
+          "link": "",
+          "video": "",
+          "hidden": false,
+          "files": [],
+          "visible": []
+        },
+        {
+          "title": "Evaluation & Consulting Services Limited (Econs)",
+          "role": "Junior Research Officer",
+          "date": "June 2020 – October 2022 · Dhaka, Bangladesh",
+          "text": "Designed questionnaires, conducted interviews and surveys, and coordinated field data collection. Analysed qualitative and quantitative data for research and evaluation projects.",
+          "results": "I checked field data for accuracy, analysed secondary sources and prepared analytical reports and research documentation for project stakeholders.",
+          "tools": "",
+          "link": "",
+          "video": "",
+          "hidden": false,
+          "files": [],
+          "visible": []
+        },
+        {
+          "title": "ARS Bangladesh",
+          "role": "Field Monitoring Assistant",
+          "date": "May 2020 – August 2021 · Dhaka, Bangladesh",
+          "text": "Designed questionnaires, interviewed participants, conducted surveys and analysed data for project reports.",
+          "results": "I developed training materials for the 2021 Vulnerable Group Development project and worked with partner organisations on reporting.",
+          "tools": "",
+          "link": "",
+          "video": "",
+          "hidden": false,
+          "files": [],
+          "visible": []
+        }
+      ]
+    },
+    {
+      "kind": "Projects",
+      "title": "Projects",
+      "hidden": false,
+      "items": [
+        {
+          "title": "Pelasta Perämeri · Save the Bothnian Bay",
+          "role": "City of Oulu",
+          "date": "2024 and 2026",
+          "text": "Supported public communication and events for a campaign to protect the Bothnian Bay.",
+          "results": "The campaign invited individuals and organisations to raise awareness and take part in conservation efforts.",
+          "tools": "",
+          "link": "",
+          "video": "",
+          "hidden": false,
+          "files": [],
+          "visible": []
+        },
+        {
+          "title": "Vulnerable Group Development",
+          "role": "ARS Bangladesh",
+          "date": "2021",
+          "text": "Contributed to training material development.",
+          "results": "My field monitoring work included collecting and analysing data for reports shared with partner organisations.",
+          "tools": "",
+          "link": "",
+          "video": "",
+          "hidden": false,
+          "files": [],
+          "visible": []
+        }
+      ]
+    },
+    {
+      "kind": "Education",
+      "title": "Education",
+      "hidden": false,
+      "items": [
+        {
+          "title": "ARFFMAN Oy, Oulu",
+          "role": "Kotoutumiskoulutus · Finnish language integration training",
+          "date": "November 2025 – January 2027",
+          "text": "",
+          "results": "",
+          "tools": "",
+          "link": "",
+          "video": "",
+          "hidden": false,
+          "files": [],
+          "visible": []
+        },
+        {
+          "title": "University of Oulu",
+          "role": "Master of Arts in Education and Globalisation",
+          "date": "September 2023 – July 2025",
+          "text": "",
+          "results": "",
+          "tools": "",
+          "link": "",
+          "video": "",
+          "hidden": false,
+          "files": [],
+          "visible": []
+        },
+        {
+          "title": "University of Dhaka",
+          "role": "Master of Social Science in Political Science and Government",
+          "date": "January 2022 – December 2022",
+          "text": "",
+          "results": "",
+          "tools": "",
+          "link": "",
+          "video": "",
+          "hidden": false,
+          "files": [],
+          "visible": []
+        },
+        {
+          "title": "University of Dhaka",
+          "role": "Bachelor of Social Science in Political Science",
+          "date": "January 2017 – December 2021",
+          "text": "",
+          "results": "",
+          "tools": "",
+          "link": "",
+          "video": "",
+          "hidden": false,
+          "files": [],
+          "visible": []
+        },
+        {
+          "title": "RAJUK Uttara Model College",
+          "role": "Higher Secondary Certificate (H.S.C.) in Science",
+          "date": "July 2014 – May 2016",
+          "text": "",
+          "results": "",
+          "tools": "",
+          "link": "",
+          "video": "",
+          "hidden": false,
+          "files": [],
+          "visible": []
+        }
+      ]
+    },
+    {
+      "kind": "Skills",
+      "title": "Skills",
+      "hidden": false,
+      "items": [
+        {
+          "title": "Workplace safety, administrative assistance and human resources (HR)",
+          "role": "",
+          "date": "",
+          "text": "",
+          "results": "",
+          "tools": "",
+          "link": "",
+          "video": "",
+          "hidden": false,
+          "files": [],
+          "visible": []
+        },
+        {
+          "title": "Public communication, visual communication and event coordination",
+          "role": "",
+          "date": "",
+          "text": "",
+          "results": "",
+          "tools": "",
+          "link": "",
+          "video": "",
+          "hidden": false,
+          "files": [],
+          "visible": []
+        },
+        {
+          "title": "Field research, questionnaire design, qualitative and quantitative analysis, reporting",
+          "role": "",
+          "date": "",
+          "text": "",
+          "results": "",
+          "tools": "",
+          "link": "",
+          "video": "",
+          "hidden": false,
+          "files": [],
+          "visible": []
+        },
+        {
+          "title": "Multicultural teamwork, adaptability and problem-solving",
+          "role": "",
+          "date": "",
+          "text": "",
+          "results": "",
+          "tools": "",
+          "link": "",
+          "video": "",
+          "hidden": false,
+          "files": [],
+          "visible": []
+        }
+      ]
+    },
+    {
+      "kind": "Languages",
+      "title": "Languages",
+      "hidden": false,
+      "items": [
+        {
+          "title": "Bengali",
+          "role": "Native or bilingual proficiency",
+          "date": "",
+          "text": "",
+          "results": "",
+          "tools": "",
+          "link": "",
+          "video": "",
+          "hidden": false,
+          "files": [],
+          "visible": []
+        },
+        {
+          "title": "English",
+          "role": "Full professional proficiency",
+          "date": "",
+          "text": "",
+          "results": "",
+          "tools": "",
+          "link": "",
+          "video": "",
+          "hidden": false,
+          "files": [],
+          "visible": []
+        },
+        {
+          "title": "Hindi",
+          "role": "Professional working proficiency",
+          "date": "",
+          "text": "",
+          "results": "",
+          "tools": "",
+          "link": "",
+          "video": "",
+          "hidden": false,
+          "files": [],
+          "visible": []
+        },
+        {
+          "title": "Finnish",
+          "role": "Limited working proficiency",
+          "date": "",
+          "text": "",
+          "results": "",
+          "tools": "",
+          "link": "",
+          "video": "",
+          "hidden": false,
+          "files": [],
+          "visible": []
+        }
+      ]
+    },
+    {
+      "kind": "Certifications",
+      "title": "Certifications",
+      "hidden": false,
+      "items": [
+        {
+          "title": "Teamwork Skills: Communicating Effectively in Groups",
+          "role": "",
+          "date": "",
+          "text": "",
+          "results": "",
+          "tools": "",
+          "link": "",
+          "video": "",
+          "hidden": false,
+          "files": [],
+          "visible": []
+        },
+        {
+          "title": "Epidemics, Pandemics and Outbreaks",
+          "role": "",
+          "date": "",
+          "text": "",
+          "results": "",
+          "tools": "",
+          "link": "",
+          "video": "",
+          "hidden": false,
+          "files": [],
+          "visible": []
+        },
+        {
+          "title": "Converting Challenges into Opportunities",
+          "role": "",
+          "date": "",
+          "text": "",
+          "results": "",
+          "tools": "",
+          "link": "",
+          "video": "",
+          "hidden": false,
+          "files": [],
+          "visible": []
+        },
+        {
+          "title": "Tricky American English Pronunciation",
+          "role": "",
+          "date": "",
+          "text": "",
+          "results": "",
+          "tools": "",
+          "link": "",
+          "video": "",
+          "hidden": false,
+          "files": [],
+          "visible": []
+        },
+        {
+          "title": "Työturvallisuuskortti – Occupational Safety Card",
+          "role": "",
+          "date": "",
+          "text": "",
+          "results": "",
+          "tools": "",
+          "link": "",
+          "video": "",
+          "hidden": false,
+          "files": [],
+          "visible": []
+        }
+      ]
+    },
+    {
+      "kind": "Awards",
+      "title": "Awards",
+      "hidden": false,
+      "items": [
+        {
+          "title": "Research Exchange Scholarship",
+          "role": "",
+          "date": "",
+          "text": "",
+          "results": "",
+          "tools": "",
+          "link": "",
+          "video": "",
+          "hidden": false,
+          "files": [],
+          "visible": []
+        },
+        {
+          "title": "University of Oulu Scholarship",
+          "role": "",
+          "date": "",
+          "text": "",
+          "results": "",
+          "tools": "",
+          "link": "",
+          "video": "",
+          "hidden": false,
+          "files": [],
+          "visible": []
+        },
+        {
+          "title": "Erasmus+ Student Exchange Programme",
+          "role": "",
+          "date": "",
+          "text": "",
+          "results": "",
+          "tools": "",
+          "link": "",
+          "video": "",
+          "hidden": false,
+          "files": [],
+          "visible": []
+        },
+        {
+          "title": "Table Tennis Champion",
+          "role": "",
+          "date": "",
+          "text": "",
+          "results": "",
+          "tools": "",
+          "link": "",
+          "video": "",
+          "hidden": false,
+          "files": [],
+          "visible": []
+        }
+      ]
+    },
+    {
+      "kind": "Volunteering",
+      "title": "Volunteering",
+      "hidden": false,
+      "items": [
+        {
+          "title": "University of Oulu Student Union",
+          "role": "",
+          "date": "",
+          "text": "Contributed to student representation and volunteer initiatives.",
+          "results": "",
+          "tools": "",
+          "link": "",
+          "video": "",
+          "hidden": false,
+          "files": [],
+          "visible": []
+        },
+        {
+          "title": "Oulu2026 and international academic events",
+          "role": "",
+          "date": "",
+          "text": "Volunteered at cultural and academic events in Oulu.",
+          "results": "",
+          "tools": "",
+          "link": "",
+          "video": "",
+          "hidden": false,
+          "files": [],
+          "visible": []
+        }
+      ]
+    }
+  ]
 }

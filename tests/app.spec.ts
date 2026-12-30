@@ -35,13 +35,13 @@ test("invite, login, editing, isolation, sharing and export", async ({
   await page.getByRole("button", { name: "Log in" }).click();
   await page.getByText("Import backup").click();
   await page.getByLabel("Studio v3 or Folio JSON").setInputFiles("sample.json");
-  await expect(page.locator("article h1")).toHaveText("Shams Nasif");
+  await expect(page.locator("article h1")).toHaveText("Shams Mohammad Nasif");
 
   expect((await (await page.request.get("/api/studio")).json()).rows[0].access).toBe("private");
   const name = page.getByLabel("name", { exact: true });
   await name.fill("First draft");
   await page.getByRole("button", { name: "Undo" }).click();
-  await expect(name).toHaveValue("Shams Nasif");
+  await expect(name).toHaveValue("Shams Mohammad Nasif");
   await expect(page.getByRole("status")).toContainText("Saved");
   await page.getByRole("button", { name: "Redo" }).click();
   await expect(name).toHaveValue("First draft");
@@ -52,7 +52,7 @@ test("invite, login, editing, isolation, sharing and export", async ({
   const link = "/p/test-" + stamp;
   await expect(page.locator('aside a[href$="' + link + '"]')).toBeVisible();
   const row = (await (await page.request.get("/api/studio")).json()).rows[0];
-  expect(row.body.sections.find((s: {kind:string}) => s.kind === "Experience").items).toHaveLength(0);
+  expect(row.body.sections.find((s: {kind:string}) => s.kind === "Experience").items).toHaveLength(5);
   expect(row.body.name).toBe("Test Author");
   const guest = await browser.newPage({ baseURL: "http://localhost:3000" });
   await guest.goto(link);
@@ -116,10 +116,6 @@ async function checkFilesAndDeletion(page: Page, browser: Browser) {
   const r = (await (await page.request.get("/api/studio")).json()).rows[0];
   r.body.email = "private@example.org";
   r.body.show = [];
-  r.body.sections[1].items.push({
-    title: "Attachment test", text: "", role: "", date: "", tools: "", results: "",
-    video: "", link: "", hidden: false, files: [], visible: []
-  });
   r.body.sections[1].items[0].files = [file];
   r.access = "public";
   r.slug = "files-" + id;
@@ -168,7 +164,7 @@ test("reduced motion, templates and mobile layout", async ({page})=>{
  for(const name of ["Ledger","Column","Terminal","Folio","Offset","Stack","Orbit","Sculpt"]){
  await gallery.getByRole("button",{name:new RegExp(name)}).click()
  await expect(gallery.locator("article")).toHaveClass(new RegExp(name))
- await expect(gallery.locator("h1")).toHaveText("Shams Nasif")
+ await expect(gallery.locator("h1")).toHaveText("Shams Mohammad Nasif")
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy()
  }
  await expect(gallery.locator("canvas")).toHaveCount(0)

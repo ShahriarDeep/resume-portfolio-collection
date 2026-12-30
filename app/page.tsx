@@ -1,10 +1,11 @@
 "use client";
 import { useEffect, useState } from "react";
 import { api, auth, Row, restore } from "./client";
-import { designs, migrate, Resume, types } from "./model";
+import { designs, migrate, Resume, schema, types } from "./model";
 import sample from "../sample.json";
 import { View } from "./view";
 import dynamic from "next/dynamic";
+const profile = schema.parse(sample);
 const Editor = dynamic(() => import("./editor"), {
   loading: () => <p>Opening editor…</p>,
 });
@@ -129,13 +130,13 @@ export default function Page() {
               New resume
             </button>
             <button
-              onClick={() => run(() => create({ ...migrate(sample), design }))}
+              onClick={() => run(() => create({ ...profile, design }))}
             >
               Use sample
             </button>
           </div>
           {!rows.length && (
-            <p>Start from scratch or explore Shams Nasif’s profile.</p>
+            <p>Start from scratch or explore Shams Mohammad Nasif’s profile.</p>
           )}
           <div className="grid gap-4 md:grid-cols-3">
             {rows.map((r) => (
@@ -341,7 +342,7 @@ export default function Page() {
             </button>
           ))}
         </div>
-        <View key={design} d={{ ...migrate(sample), design }} />
+        <View key={design} d={{ ...profile, design }} />
       </section>
       <footer>
         <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a>
