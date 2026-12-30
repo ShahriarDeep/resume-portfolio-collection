@@ -577,3 +577,17 @@ summary {
   to {clip-path:inset(0);translate:0}
 }
 @keyframes sweep {to{rotate:402deg}}
+
+/* Keep designed print exports readable even when the screen theme is dark. */
+@media print {
+  .paper, .paper.night {
+    --fg: #12272d;
+    --bg: white;
+    --accent: #146958 !important;
+    background: white !important;
+    color: var(--fg) !important;
+    color-scheme: light;
+  }
+  .paper .art { display: none !important; }
+  .paper header { padding-right: 0; }
+}

@@ -1,0 +1,286 @@
+"use client";
+import { useEffect, useState, useRef } from "react";
+import { View } from "./view";
+import { clean, schema, designs } from "./model";
+import data from "../sample.json";
+
+const profile = clean(schema.parse(data));
+const templates = ["Nordic", ...designs];
+const sections = profile.sections.filter((s) => s.items.length);
+const base = "/resume-portfolio-collection/";
+const key = "nasif-resume-design";
+const items = (type: string) =>
+  sections.find((s) => s.kind === type)?.items || [];
+function Nordic({ active }: { active: string }) {
+  return (
+    <article className="nordic">
+      <header className="cvhero">
+        <div className="cvlabel">Curriculum vitae</div>
+        <h1>
+          Shams Mohammad <em>Nasif</em>
+        </h1>
+        <p>Communication &amp; Research</p>
+        <div className="cvcontact">
+          {profile.location}{" "}
+          <a target="_blank" rel="noreferrer" href={profile.linkedin}>
+            LinkedIn ↗
+          </a>
+        </div>
+      </header>
+      <div className="cvgrid">
+        <nav aria-label="Résumé sections">
+          {sections.map((s, i) => (
+            <a
+              key={s.kind}
+              href={"#cv-" + s.kind}
+              aria-current={active === s.kind ? "location" : undefined}
+            >
+              <small>{String(i + 1).padStart(2, "0")}</small>
+              {s.title}
+            </a>
+          ))}
+        </nav>
+        <div className="cvcontent">
+          {sections.map((s, i) => (
+            <section
+              className={"cvgroup " + s.kind}
+              id={"cv-" + s.kind}
+              key={s.kind}
+            >
+              <h2>
+                <small>{String(i + 1).padStart(2, "0")}</small>
+                {s.title}
+              </h2>
+              <div className="cvitems">
+                {s.items.map((a, n) => (
+                  <div className="cvitem" key={n}>
+                    {s.kind === "Projects" && (
+                      <img
+                        src={
+                          base + "assets/" + (n ? "fields" : "bay") + ".webp"
+                        }
+                        loading="lazy"
+                        alt=""
+                      />
+                    )}
+                    {a.date && <div className="cvlabel">{a.date}</div>}
+                    {a.title && <h3>{a.title}</h3>}
+                    {a.role && <div className="cvrole">{a.role}</div>}
+                    {a.text && <p>{a.text}</p>}
+                    {a.results && (
+                      <details>
+                        <summary>
+                          More about this{" "}
+                          {s.kind === "Projects" ? "project" : "role"}
+                        </summary>
+                        <p>{a.results}</p>
+                      </details>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </section>
+          ))}
+          <a className="cvtop" href="#top">
+            Back to top ↑
+          </a>
+        </div>
+      </div>
+    </article>
+  );
+}
+
+function Printed() {
+  return (
+    <article className="cvprint">
+      <header>
+        <div>CURRICULUM VITAE</div>
+        <h1>
+          Shams Mohammad <em>Nasif</em>
+        </h1>
+        <strong>Communication &amp; Research</strong> · {profile.location} ·{" "}
+        <a href={profile.linkedin}>linkedin.com/in/shams-nasif</a>
+      </header>
+      {[
+        "Summary",
+        "Experience",
+        "Projects",
+        "Education",
+        "Skills",
+        "Languages",
+        "Certifications",
+        "Awards",
+        "Volunteering",
+      ].map((kind) => (
+        <section key={kind} className={"print" + kind}>
+          <h2>{kind}</h2>
+          <div>
+            {items(kind).map((a, i) => (
+              <div className="cvrow" key={i}>
+                {a.date && <span>{a.date}</span>}
+                {a.title && <h3>{a.title}</h3>}
+                {a.role && <strong>{a.role}</strong>}
+                {a.text && <p>{a.text}</p>}
+              </div>
+            ))}
+          </div>
+        </section>
+      ))}
+    </article>
+  );
+}
+export default function ResumePage({
+  cv,
+  back,
+  motion,
+  animate,
+}: {
+  cv: boolean;
+  back: () => void;
+  motion: boolean;
+  animate: (v: boolean) => void;
+}) {
+  const [design, choose] = useState("Nordic"),
+    [dark, theme] = useState(false),
+    [locked, lock] = useState(false),
+    [notice, setNotice] = useState(""),
+    [active, setActive] = useState("Summary");
+  const settings = useRef<HTMLDetailsElement>(null);
+  useEffect(() => {
+    const url = new URL(location.href),
+      fixed = url.searchParams.get("design");
+    const isFixed = !!fixed && templates.includes(fixed);
+    lock(isFixed);
+    let saved = "";
+    try {
+      saved = localStorage.getItem(key) || "";
+    } catch {}
+    choose(isFixed ? fixed : templates.includes(saved) ? saved : templates[0]);
+    theme(isFixed ? url.searchParams.get("theme") === "dark" : false);
+  }, [cv]);
+  useEffect(() => {
+    if (!cv) return;
+    const groups = Array.from(
+      document.querySelectorAll<HTMLElement>(".cvgroup"),
+    );
+    function scroll() {
+      const current = groups
+        .filter((el) => el.getBoundingClientRect().top < innerHeight * 0.36)
+        .pop();
+      setActive(current?.id.slice(3) || "Summary");
+      document.documentElement.style.setProperty(
+        "--cvprogress",
+        (100 * scrollY) /
+          Math.max(1, document.documentElement.scrollHeight - innerHeight) +
+          "%",
+      );
+    }
+    const observer = new IntersectionObserver((entries) =>
+      entries.forEach((e) => {
+        if (e.isIntersecting) e.target.classList.add("revealed");
+      }),
+    );
+    groups.forEach((el) => observer.observe(el));
+    scroll();
+    window.addEventListener("scroll", scroll, { passive: true });
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", scroll);
+    };
+  }, [cv, design]);
+  async function share() {
+    const url = new URL(location.origin + location.pathname);
+    url.searchParams.set("resume", "1");
+    url.searchParams.set("design", design);
+    url.searchParams.set("theme", dark ? "dark" : "light");
+    try {
+      await navigator.clipboard.writeText(url.href);
+      setNotice("Fixed link copied");
+    } catch {
+      setNotice(url.href);
+    }
+  }
+  return (
+    <>
+      <div
+        className={
+          "cvscreen " + (dark ? "evening " : "") + (motion ? "cvMotion" : "")
+        }
+        hidden={!cv}
+      >
+        <div className="cvtoolbar">
+          <div>
+            <button className="cvback" onClick={back}>
+              ← Portfolio
+            </button>
+            <details
+              ref={settings}
+              onKeyDown={(e) => {
+                if (e.key === "Escape") e.currentTarget.open = false;
+              }}
+            >
+              <summary>Display</summary>
+              <div className="options">
+                {!locked && (
+                  <label>
+                    Design
+                    <select
+                      value={design}
+                      onChange={(e) => {
+                        choose(e.target.value);
+                        setNotice("");
+                        try {
+                          localStorage.setItem(key, e.target.value);
+                        } catch {}
+                        window.scrollTo(0, 0);
+                      }}
+                    >
+                      {templates.map((t) => (
+                        <option key={t}>{t}</option>
+                      ))}
+                    </select>
+                  </label>
+                )}
+                <button
+                  onClick={() => {
+                    theme(!dark);
+                    setNotice("");
+                  }}
+                >
+                  {dark ? "Light" : "Dark"} theme
+                </button>
+                <button onClick={() => animate(!motion)}>
+                  {motion ? "Pause" : "Enable"} motion
+                </button>
+                {!locked && <button onClick={share}>Copy fixed link ↗</button>}
+                {notice && <span role="status">{notice}</span>}
+                <button onClick={() => window.print()}>
+                  Print in light mode
+                </button>
+              </div>
+            </details>
+            <a
+              download="Shams-Mohammad-Nasif-CV.pdf"
+              href={base + "Shams-Mohammad-Nasif-CV.pdf"}
+            >
+              Download PDF ↓
+            </a>
+          </div>
+        </div>
+        <main
+          key={design}
+          onClick={() => {
+            if (settings.current) settings.current.open = false;
+          }}
+        >
+          {design === "Nordic" ? (
+            <Nordic active={active} />
+          ) : (
+            <View d={{ ...profile, design, dark, motion: cv && motion }} />
+          )}
+        </main>
+      </div>
+      <Printed />
+    </>
+  );
+}

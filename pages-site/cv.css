@@ -1,0 +1,604 @@
+.cvscreen {
+  --ink: #102d30;
+  --txt: #3c5959;
+  --mint: #146958;
+  --line: #193d3629;
+  --base: #faf9f4;
+  --card: #eef2eb;
+  --scene: url("/resume-portfolio-collection/assets/bay.webp");
+  font:
+    400 16px/1.65 DM,
+    sans-serif;
+  background: var(--base);
+  color: var(--ink);
+  min-height: 100vh;
+}
+.cvscreen.evening {
+  --ink: #f6f6ed;
+  --txt: #c2d7d4;
+  --mint: #94eac8;
+  --line: #95cfc433;
+  --base: #07191d;
+  --card: #10292c;
+  --scene: url("/resume-portfolio-collection/assets/north.webp");
+}
+.cvscreen main {
+  padding: 0 5vw 6rem;
+  max-width: 1460px;
+  overflow: visible;
+  animation: none;
+}
+.cvtoolbar {
+  background: var(--base);
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  border-bottom: 1px solid var(--line);
+}
+.cvtoolbar:after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  background: var(--mint);
+  width: var(--cvprogress, 0%);
+}
+.cvtoolbar > div {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  max-width: 1460px;
+  margin: auto;
+  padding: 16px 5vw;
+  font-size: 15px;
+  font-weight: 600;
+}
+.cvtoolbar button,
+.cvtoolbar summary,
+.cvtoolbar a {
+  display: block;
+  white-space: nowrap;
+  box-shadow: none;
+  transform: none;
+  background: none;
+  border: none;
+  color: inherit;
+  padding: 10px 0;
+  margin: 0;
+  font: inherit;
+  text-decoration: none;
+}
+.cvtoolbar .cvback {
+  margin-right: auto;
+}
+.cvtoolbar a {
+  background: var(--ink);
+  color: var(--base);
+  padding: 12px 22px;
+  border-radius: 50px;
+}
+.cvtoolbar details {
+  position: relative;
+  border: 0;
+  padding: 0;
+}
+.cvtoolbar summary {
+  list-style: none;
+}
+.cvtoolbar summary:after {
+  content: "⌄";
+  margin-left: 6px;
+}
+.cvtoolbar summary::-webkit-details-marker {
+  display: none;
+}
+.cvtoolbar .options {
+  position: absolute;
+  top: calc(100% + 5px);
+  right: 0;
+  width: 245px;
+  padding: 16px 22px;
+  border-radius: 18px;
+  background: var(--base);
+  border: 1px solid var(--line);
+  box-shadow: 0 12px 44px #00121224;
+  overflow-wrap: anywhere;
+}
+.options select {
+  background: var(--card);
+  color: var(--ink);
+}
+.cvtoolbar .options button {
+  width: 100%;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  text-align: left;
+}
+.cvtoolbar :is(button, summary, a):hover {
+  opacity: 0.76;
+}
+.cvhero {
+  position: relative;
+  isolation: isolate;
+  padding: clamp(56px, 6.4vw, 108px) 0;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+}
+.cvhero:before {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 24%;
+  background: var(--scene) center 60% / cover;
+  mask-image: linear-gradient(90deg, transparent, #000 74%);
+  z-index: -1;
+}
+.cvhero:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--base) 18%, transparent 75%);
+  z-index: -1;
+}
+.cvlabel,
+.cvgroup small,
+.cvgrid nav small {
+  font: 650 12px/1.6 DM;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--mint);
+}
+.cvhero .cvlabel:before {
+  content: "";
+  display: inline-block;
+  vertical-align: middle;
+  width: 36px;
+  height: 1px;
+  background: currentColor;
+  margin-right: 14px;
+}
+.cvhero h1 {
+  font:
+    400 clamp(56px, 6.2vw, 94px)/1.02 News,
+    Georgia,
+    serif;
+  letter-spacing: -0.06em;
+  margin: 28px 0 10px;
+}
+.cvhero em {
+  display: block;
+  color: var(--mint);
+  font-weight: 350;
+}
+.cvhero p {
+  font-size: clamp(19px, 2vw, 28px);
+  letter-spacing: -0.03em;
+}
+.cvcontact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  font-size: 15px;
+  color: var(--txt);
+}
+.cvcontact a,
+.cvtop {
+  color: var(--mint);
+  font-weight: 600;
+}
+.cvgrid {
+  display: grid;
+  grid-template-columns: 22% 1fr;
+  gap: 5%;
+  padding-top: 64px;
+  align-items: start;
+}
+.cvgrid nav {
+  position: sticky;
+  top: 110px;
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.cvgrid nav a {
+  padding: 8px 12px;
+  text-decoration: none;
+  color: var(--txt);
+  font-size: 15px;
+  border-left: 2px solid transparent;
+}
+.cvgrid nav a:hover,
+.cvgrid [aria-current] {
+  background: var(--card);
+  border-left-color: var(--mint);
+  color: var(--mint);
+}
+.cvgrid small {
+  margin-right: 18px;
+}
+.cvcontent {
+  min-width: 0;
+}
+.cvgroup {
+  scroll-margin-top: 110px;
+  margin-bottom: 64px;
+}
+.cvgroup h2 {
+  display: flex;
+  align-items: center;
+  font:
+    400 clamp(38px, 4vw, 60px)/1.15 News,
+    Georgia,
+    serif;
+  margin: 0 0 24px;
+  letter-spacing: -0.045em;
+}
+.cvgroup h2:after {
+  content: "";
+  height: 1px;
+  background: var(--line);
+  flex: 1;
+  margin-left: 24px;
+}
+.cvgroup p {
+  font-size: 17px;
+  line-height: 1.75;
+  max-width: 72ch;
+  color: var(--txt);
+  margin: 10px 0;
+  white-space: pre-line;
+}
+.Summary p {
+  font-size: clamp(18px, 1.5vw, 22px);
+}
+.cvitem h3 {
+  font-size: 20px;
+  line-height: 1.35;
+  font-weight: 600;
+  letter-spacing: -0.028em;
+  margin: 7px 0;
+}
+.cvrole {
+  color: var(--mint);
+  font-weight: 500;
+}
+.cvitem details {
+  border: none;
+  padding: 0;
+}
+.cvitem summary {
+  font-size: 14px;
+  color: var(--mint);
+  text-decoration: none;
+  font-weight: 600;
+}
+.cvitem summary:hover {
+  text-decoration: underline;
+}
+:is(.Education, .Experience) .cvitem {
+  border-left: 1px solid var(--line);
+  padding: 0 0 36px 32px;
+  position: relative;
+  margin-left: 6px;
+}
+:is(.Education, .Experience) .cvitem:before {
+  position: absolute;
+  top: 4px;
+  left: -6px;
+  width: 11px;
+  height: 11px;
+  content: "";
+  border-radius: 50%;
+  background: var(--mint);
+  box-shadow: 0 0 0 5px var(--card);
+}
+:is(.Education, .Experience) .cvitem:last-child {
+  padding-bottom: 0;
+}
+:is(.Languages, .Skills, .Awards, .Projects, .Volunteering) .cvitems {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+:is(.Languages, .Skills, .Awards, .Volunteering) .cvitem {
+  padding: 18px 24px;
+  border-radius: 15px;
+  background: var(--card);
+}
+:is(.Skills, .Awards, .Certifications) h3 {
+  font-size: 17px;
+  font-weight: 500;
+}
+.Certifications .cvitem {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+.Projects img {
+  aspect-ratio: 1.8;
+  width: 100%;
+  object-fit: cover;
+  border-radius: 14px;
+  margin-bottom: 22px;
+}
+.cvprint {
+  display: none;
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  .cvMotion .cvhero:before {
+    animation: drift 24s ease-in-out alternate infinite;
+  }
+  .cvMotion .cvhero > * {
+    animation: arrive 0.75s both;
+  }
+  .cvMotion .cvhero h1 {
+    animation-delay: 0.1s;
+  }
+  .cvMotion .cvhero p,
+  .cvMotion .cvcontact {
+    animation-delay: 0.22s;
+  }
+  .cvMotion .revealed,
+  .cvMotion .cvitem details[open] p {
+    animation: arrive 0.58s both;
+  }
+  .cvMotion .cvitem {
+    transition: translate 0.25s;
+  }
+  .cvMotion .cvitem:hover {
+    translate: 4px;
+  }
+}
+@media (max-width: 900px) {
+  .cvgrid {
+    display: block;
+    padding-top: 0;
+  }
+  .cvgrid nav {
+    position: static;
+    display: flex;
+    flex-wrap: nowrap;
+    overflow: auto;
+    padding: 16px 0;
+    margin: 0 0 28px;
+  }
+  .cvgrid nav a {
+    white-space: nowrap;
+  }
+  .cvgrid nav small {
+    display: none;
+  }
+  .cvgroup {
+    margin-bottom: 42px;
+  }
+  .cvhero:before {
+    inset: 0 0 0 35%;
+  }
+}
+@media (max-width: 640px) {
+  .cvhero {
+    padding: 30px 0 44vw;
+  }
+  .cvhero h1 {
+    font-size: 12vw;
+    margin-top: 20px;
+  }
+  .cvhero:before {
+    inset: auto 0 0;
+    height: 49vw;
+    mask-image: linear-gradient(transparent, black 38%);
+  }
+  .cvhero:after {
+    display: none;
+  }
+  .cvcontact {
+    font-size: 13px;
+    gap: 6px 12px;
+  }
+  .cvtoolbar > div {
+    gap: 12px;
+    font-size: 13px;
+    padding: 10px 4vw;
+  }
+  .cvtoolbar a {
+    padding: 10px 12px;
+  }
+  .cvtoolbar .options {
+    right: -65px;
+  }
+  .cvgroup .cvitems {
+    grid-template-columns: 1fr;
+  }
+  .cvgroup p {
+    font-size: 16px;
+  }
+  .cvgroup h2 {
+    font-size: 36px;
+  }
+  .cvgroup .cvitem {
+    padding-left: 18px;
+  }
+  .cvgroup .Projects .cvitem,
+  .cvgroup.Projects .cvitem {
+    padding: 0;
+  }
+}
+@media (max-width: 359px) {
+  .cvtoolbar > div {
+    gap: 7px;
+    font-size: 12px;
+  }
+  .cvtoolbar a {
+    padding: 9px;
+  }
+}
+@media print {
+  .cvscreen,
+  .story {
+    display: none !important;
+  }
+  .cvprint {
+    display: block;
+    background: #fff;
+    color: #132d30;
+    font:
+      400 10pt/1.36 DM,
+      sans-serif;
+  }
+  .cvprint header {
+    border-top: 3pt solid #146958;
+    padding: 12pt 0 3pt;
+  }
+  .cvprint header div {
+    letter-spacing: 2pt;
+    font-size: 8pt;
+    color: #146958;
+    font-weight: 700;
+  }
+  .cvprint h1 {
+    font:
+      430 34pt/1 News,
+      Georgia,
+      serif;
+    margin: 9pt 0 4pt;
+    letter-spacing: -1.4pt;
+  }
+  .cvprint em,
+  .cvprint a {
+    color: #146958;
+  }
+  .cvprint h2 {
+    font:
+      500 18pt/1.15 News,
+      Georgia,
+      serif;
+    color: #135a52;
+    letter-spacing: -0.4pt;
+    border-bottom: 0.7pt solid #9db7b2;
+    margin: 13pt 0 6pt;
+    padding-bottom: 2pt;
+  }
+  .cvprint h3 {
+    font:
+      700 10.5pt/1.4 DM,
+      sans-serif;
+  }
+  .cvprint strong {
+    font-weight: 550;
+  }
+  .cvprint p {
+    margin: 2pt 0 0;
+    white-space: pre-line;
+  }
+  .cvprint .cvrow {
+    break-inside: avoid;
+    margin-bottom: 6pt;
+  }
+  .cvprint span {
+    float: right;
+    font-size: 8pt;
+    color: #325756;
+    line-height: 15pt;
+  }
+  .printExperience .cvrow {
+    margin-bottom: 10pt;
+  }
+  .printEducation {
+    break-before: page;
+  }
+  .cvprint
+    :is(
+      .printLanguages,
+      .printSkills,
+      .printCertifications,
+      .printAwards,
+      .printVolunteering
+    )
+    > div {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 16pt;
+  }
+  .cvprint :is(.printAwards, .printSkills, .printCertifications) h3 {
+    font-size: 9.6pt;
+    font-weight: 450;
+  }
+  .cvprint :is(.printAwards, .printSkills, .printCertifications) .cvrow {
+    border-left: 1pt solid #9db7b2;
+    padding-left: 6pt;
+  }
+}
+.cvgrid nav a {
+  margin: 0;
+  white-space: nowrap;
+}
+.cvgrid nav {
+  grid-template-columns: 100%;
+  max-height: calc(100svh - 120px);
+  overflow: auto;
+}
+@media (max-width: 640px) {
+  .cvhero {
+    padding-bottom: 52vw;
+  }
+  .cvgroup.Projects .cvitem,
+  .cvgroup.Summary .cvitem {
+    padding-left: 0;
+  }
+}
+@media print {
+  .cvprint {
+    line-height: 1.29;
+  }
+  .cvprint h2 {
+    margin: 10pt 0 5pt;
+  }
+  .cvprint .cvrow {
+    margin-bottom: 5pt;
+  }
+  .printExperience .cvrow {
+    margin-bottom: 8pt;
+  }
+  .printEducation h2 {
+    margin-top: 0;
+  }
+  .cvprint
+    :is(
+      .printCertifications,
+      .printAwards,
+      .printSkills,
+      .printLanguages,
+      .printVolunteering
+    )
+    .cvrow {
+    margin-bottom: 7pt;
+  }
+}
+.cvgrid nav a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.cvgrid nav small {
+  margin: 0;
+}
+@media (max-width: 900px) {
+  .cvgrid nav {
+    max-height: none;
+  }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  .cvMotion:not([hidden]) .cvhero .cvlabel:before {
+    animation: cvline 0.8s ease-out both;
+    transform-origin: left;
+  }
+}
+@keyframes cvline {
+  from {
+    scale: 0 1;
+  }
+  to {
+    scale: 1 1;
+  }
+}

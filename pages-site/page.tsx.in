@@ -1,7 +1,7 @@
 "use client";
 import { useState, useRef, useEffect } from "react";
-import { View } from "./view";
-import { designs, schema, clean } from "./model";
+import ResumePage from "./cv";
+import { schema, clean } from "./model";
 import data from "../sample.json";
 const d = clean(schema.parse(data));
 const list = (type: string) =>
@@ -29,13 +29,14 @@ function Arrow({ angle = 0 }: { angle?: number }) {
 export default function Portfolio() {
   const [scene, setScene] = useState(0),
     [project, setProject] = useState(0),
-    [design, choose] = useState("Ledger"),
-    [dark, toggle] = useState(false),
     [motion, animate] = useState(true),
     [cv, setCV] = useState(false),
     [menu, open] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
   useEffect(() => {
+    const sync = () => setCV(new URL(location.href).searchParams.has("resume"));
+    sync();
+    window.addEventListener("popstate", sync);
     const reduce = window.matchMedia("(prefers-reduced-motion:reduce)");
     if (reduce.matches) animate(false);
     const observer = new IntersectionObserver(
@@ -46,9 +47,17 @@ export default function Portfolio() {
       { threshold: 0.08 },
     );
     document.querySelectorAll(".lift").forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("popstate", sync);
+    };
   }, []);
   function resume(value: boolean) {
+    const dest = new URL(location.href);
+    dest.hash = "";
+    if (value) dest.searchParams.set("resume", "1");
+    else dest.searchParams.delete("resume");
+    history.pushState(null, "", dest);
     setCV(value);
     open(false);
     window.scrollTo(0, 0);
@@ -301,27 +310,12 @@ export default function Portfolio() {
           </article>
         </dialog>
       </div>
-      <main className="resumePage" hidden={!cv}>
-        <nav aria-label="Résumé controls">
-          <button onClick={() => resume(false)}>← Portfolio</button>
-          <label>
-            Template
-            <select value={design} onChange={(e) => choose(e.target.value)}>
-              {designs.map((n) => (
-                <option key={n}>{n}</option>
-              ))}
-            </select>
-          </label>
-          <button onClick={() => toggle(!dark)}>
-            {dark ? "Light" : "Dark"} theme
-          </button>
-          <button onClick={() => animate(!motion)}>
-            {motion ? "Pause" : "Enable"} motion
-          </button>
-          <button onClick={() => print()}>Print / PDF</button>
-        </nav>
-        <View key={design} d={{ ...d, design, dark, motion: cv && motion }} />
-      </main>
+      <ResumePage
+        cv={cv}
+        back={() => resume(false)}
+        motion={motion}
+        animate={animate}
+      />
     </>
   );
 }
