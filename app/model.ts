@@ -53,6 +53,7 @@ export const entry = z.object({
   video: url,
   link: url,
   hidden: z.boolean(),
+  captions: z.record(file, short).optional(),
   files: z.array(file).max(12),
   visible: z.array(file).max(12),
 });
@@ -91,6 +92,7 @@ export const schema = z.object({
   details: z.boolean(),
   pdfButton: z.boolean().optional(),
   compact: z.boolean().optional(),
+  navigation: z.boolean().optional(),
   sections: z
     .array(
       z.object({
@@ -115,8 +117,10 @@ export function clean(data: Resume) {
     s.items = s.items.filter((i) => !i.hidden);
     for (const i of s.items) {
       i.visible = i.files = i.files.filter((f) => i.visible.includes(f));
+      i.captions = Object.fromEntries(i.files.map(id => [id, i.captions?.[id] || ""]));
       if (!d.details)
         Object.assign(i, {
+          captions: {},
           tools: "",
           video: "",
           results: "",
@@ -155,6 +159,7 @@ export function migrate(x: any = {}): Resume {
     split: settings.layout === "double",
     motion: settings.motion !== false,
     pdfButton: settings.pdfButton !== false,
+    navigation: settings.layout === "pages",
     compact: settings.pdfLayout === "compact",
     details: settings.details !== false,
     gap: 24,
@@ -225,8 +230,10 @@ export function migrate(x: any = {}): Resume {
     if (items.length || !x.name)
       add(key, kinds.includes(kind) ? kind : "Custom", items, kind);
   }
-  for (const p of x.custom || [])
+  for (const p of x.custom || []) {
     add(p.id, "Custom", [{ text: p.body }], p.title, p.visible === false);
+    d.sections[d.sections.length - 1].print = p.pdf !== false;
+  }
   const order = settings.order || [];
   const rank = (s: Resume["sections"][number]) =>
     s.kind === "Summary"

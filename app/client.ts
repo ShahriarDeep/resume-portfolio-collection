@@ -48,6 +48,7 @@ export async function restore(x: any) {
     d.photo = files.get(d.photo) || "";
     for (const section of d.sections)
       for (const i of section.items) {
+        i.captions = Object.fromEntries(i.files.map(id => [files.get(id)!, i.captions?.[id] || ""]));
         i.files = i.files.map((id) => files.get(id)!);
         i.visible = i.visible.flatMap((id) => files.get(id) || []);
       }
@@ -67,8 +68,11 @@ export async function restore(x: any) {
   for (const [n, j] of x.jobs.entries()) {
     const item = jobs.items[n];
     for (const g of j.gal || []) {
-      if (g.src) item.files = [...item.files, await image(g.src)];
-      if (g.caption || g[0]) item.results += "\n" + (g.caption || g[0]);
+      if (g.src) {
+        const id = await image(g.src);
+        item.files = [...item.files, id];
+        item.captions = { ...item.captions, [id]: g.caption || "" };
+      } else if (g.caption || g[0]) item.results += "\n" + (g.caption || g[0]);
     }
   }
   return d;

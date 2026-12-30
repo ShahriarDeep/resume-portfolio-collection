@@ -88,7 +88,7 @@ export default function Editor({
   const [busy, lock] = useState(false);
   const rev = useRef(initial.revision),
     queue = useRef(Promise.resolve()),
-    last = useRef(initial);
+    edited = useRef(false);
   const d = row.body,
     p = clean(d),
     live =
@@ -96,6 +96,7 @@ export default function Editor({
         ? location.origin + "/p/" + row.slug
         : "";
   function change(r: Row) {
+    edited.current = true;
     back([...past.slice(-59), row]);
     forward([]);
     set(r);
@@ -104,7 +105,7 @@ export default function Editor({
     change({ ...row, body: { ...d, ...x } });
   }
   useEffect(() => {
-    if (row === last.current) return;
+    if (!edited.current) return;
     let current = true;
     say("Saving…");
     const id = setTimeout(() => {
@@ -112,7 +113,6 @@ export default function Editor({
         try {
           const saved = await api({ ...row, revision: rev.current });
           rev.current = saved.revision;
-          last.current = row;
           if (current) say("Saved");
         } catch (e) {
           if (current) say(String(e));
@@ -432,6 +432,9 @@ export default function Editor({
                             {item.files.map((id, i) => (
                               <div key={id}>
                                 <a href={file(id)}>File {i + 1}</a>
+                                {field("File description", item.captions?.[id] || "", caption =>
+                                  modify({ captions: { ...item.captions, [id]: caption } })
+                                )}
                                 {toggle(
                                   "Include attachment",
                                   item.visible.includes(id),
@@ -540,6 +543,9 @@ export default function Editor({
                 "Show print button on shared page",
                 d.pdfButton !== false,
                 (pdfButton) => patch({ pdfButton }),
+              )}
+              {toggle("Show section navigation", !!d.navigation, (navigation) =>
+                patch({ navigation }),
               )}
               {toggle("Compact print layout", !!d.compact, (compact) =>
                 patch({ compact }),

@@ -26,7 +26,14 @@ test("invite, login, editing, isolation, sharing and export", async ({
   await page.getByLabel("Password", { exact: true }).fill(password);
   await page.getByRole("button", { name: "Log in" }).click();
   await page.getByText("Use sample").click();
-  await page.getByLabel("name", { exact: true }).fill("Test Author");
+  const name = page.getByLabel("name", { exact: true });
+  await name.fill("First draft");
+  await page.getByRole("button", { name: "Undo" }).click();
+  await expect(name).toHaveValue("Aarav Mehta");
+  await expect(page.getByRole("status")).toContainText("Saved");
+  await page.getByRole("button", { name: "Redo" }).click();
+  await expect(name).toHaveValue("First draft");
+  await name.fill("Test Author");
   await page.locator("aside").getByText("Share", { exact: true }).click();
   await page.getByLabel("Slug").fill("test-" + stamp);
   await page.getByLabel("Visibility").selectOption("unlisted");
@@ -131,7 +138,7 @@ test("private file ownership, redaction, published media and account removal", a
   await visitor.close();
 });
 
-test("legacy visibility, templates and mobile layout", async ({page})=>{
+test("reduced motion, templates and mobile layout", async ({page})=>{
  await page.setViewportSize({width:390,height:844})
  await page.emulateMedia({reducedMotion:"reduce"})
  await page.goto("/")
@@ -146,3 +153,19 @@ test("legacy visibility, templates and mobile layout", async ({page})=>{
  await gallery.getByText("View details",{exact:false}).first().click()
  await expect(gallery.locator("details[open]")).toHaveCount(1)
 })
+
+test("auth endpoint enforces invites and Studio imports stay private", async ({ page }) => {
+  const email = "legacy" + Date.now() + "@example.org";
+  const signup = await page.request.post("/api/auth/sign-up/email", {
+    headers: { origin: "http://localhost:3000" },
+    data: { email, password, name: "Legacy" },
+  });
+  expect(signup.ok()).toBeFalsy();
+  await register(page, email);
+  await page.getByText("Import backup").click();
+  await page.getByLabel("Studio v3 or Folio JSON").setInputFiles("sample.json");
+  await expect(page.locator("article h1")).toHaveText("Aarav Mehta");
+  const { rows } = await (await page.request.get("/api/studio")).json();
+  expect(rows[0].access).toBe("private");
+  expect(rows[0].body.sections.find((s: {kind:string}) => s.kind === "Experience").items).toHaveLength(3);
+});

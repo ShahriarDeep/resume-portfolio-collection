@@ -72,11 +72,19 @@ export function View({ d, slug }: { d: Resume; slug?: string }) {
           )}
         </div>
       </header>
+      {d.navigation && (
+        <nav aria-label="Resume sections" className="row">
+          {d.sections.map((s, n) => s.items.length > 0 && (
+            <a key={n} href={"#section-" + n}>{s.title || s.kind}</a>
+          ))}
+        </nav>
+      )}
       <div className="chapters">
         {d.sections.map(
           (s, n) =>
             s.items.length > 0 && (
               <motion.section
+                id={"section-" + n}
                 className={s.print === false ? "screenOnly" : ""}
                 key={n}
                 initial={false}
@@ -124,12 +132,12 @@ export function View({ d, slug }: { d: Resume; slug?: string }) {
                             <figure key={f}>
                               <img
                                 loading="lazy"
-                                alt=""
+                                alt={i.captions?.[f] || i.title + " preview " + (k + 1)}
                                 src={file(f, slug)}
                                 onError={(e) => (e.currentTarget.hidden = true)}
                               />
                               <a href={file(f, slug)}>
-                                Open attachment {k + 1}
+                                Open attachment {k + 1} {i.captions?.[f]}
                               </a>
                             </figure>
                           ))}
