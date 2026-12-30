@@ -533,3 +533,47 @@ summary {
     display: block;
   }
 }
+
+/* Orbital paths double as a static illustration without WebGL. */
+:is(.Orbit,.Sculpt) .art::before,
+:is(.Orbit,.Sculpt) .art::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  inset: 14% -7%;
+  border: 1px solid color-mix(in srgb, var(--fg) 40%, transparent);
+  border-radius: 50%;
+  rotate: -32deg;
+}
+:is(.Orbit,.Sculpt) .art::after {
+  inset: 4% -3%;
+  rotate: 42deg;
+  border-color: var(--accent);
+  border-left: 5px solid var(--accent);
+  box-shadow: 0 0 42px color-mix(in srgb,var(--accent) 20%,transparent);
+}
+@media screen {
+  #gallery .paper {min-height: 0; border-radius: 24px}
+  :is(.Orbit,.Sculpt).night {
+    background:
+      radial-gradient(circle at 84% 25%, color-mix(in srgb,var(--accent) 15%,transparent), transparent 32%),
+      linear-gradient(130deg,#080e1b,#172039);
+  }
+  :is(.Orbit,.Sculpt) header {display:flex; flex-direction:column; justify-content:center}
+  .paper header a {text-decoration-thickness:2px; text-underline-offset:6px}
+  .paper header a:hover {text-decoration-color:var(--accent)}
+  @container(max-width:520px) {
+    .paper:is(.Orbit,.Sculpt) .art {width:46%;margin:14px auto 32px}
+  }
+}
+@media screen and (prefers-reduced-motion:no-preference) {
+  .paper:not(.still) header h1 {animation: reveal-name .68s cubic-bezier(.17,.82,.26,1)}
+  .paper:not(.still) .art::after {animation: sweep 16s linear infinite}
+  .gallery button .tile {transition: scale .25s, rotate .25s}
+  .gallery button:hover .tile {scale:1.08;rotate:-5deg}
+}
+@keyframes reveal-name {
+  from {clip-path:inset(0 0 100%);translate:0 18px}
+  to {clip-path:inset(0);translate:0}
+}
+@keyframes sweep {to{rotate:402deg}}

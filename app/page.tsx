@@ -14,7 +14,7 @@ export default function Page() {
     [msg, say] = useState(""),
     [mode, change] = useState("Log in"),
     [google, enable] = useState(false),
-    [design, pick] = useState("Ledger"),
+    [design, pick] = useState("Orbit"),
     [token, reset] = useState(""),
     [type, choose] = useState("Experienced");
   async function run(fn: () => Promise<void>) {
@@ -102,6 +102,7 @@ export default function Page() {
                   d.type = type;
                   d.design = design;
                   const first = [
+                    "Summary",
                     "Education",
                     "Experience",
                     "Projects",
@@ -134,7 +135,7 @@ export default function Page() {
             </button>
           </div>
           {!rows.length && (
-            <p>Start from scratch or explore Aarav’s sample resume.</p>
+            <p>Start from scratch or explore Shams Nasif’s profile.</p>
           )}
           <div className="grid gap-4 md:grid-cols-3">
             {rows.map((r) => (
@@ -340,7 +341,7 @@ export default function Page() {
             </button>
           ))}
         </div>
-        <View d={{ ...migrate(sample), design }} />
+        <View key={design} d={{ ...migrate(sample), design }} />
       </section>
       <footer>
         <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a>

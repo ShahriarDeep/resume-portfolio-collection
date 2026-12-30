@@ -10,6 +10,7 @@ export const designs = [
   "Sculpt",
 ];
 export const types = [
+  "General",
   "Fresher",
   "Experienced",
   "Developer",
@@ -152,7 +153,7 @@ export function migrate(x: any = {}): Resume {
     photo: "",
     show: [],
     label: x.name || "Untitled",
-    type: "Designer",
+    type: "General",
     design: "Ledger",
     accent: settings.accent || "#ed7739",
     dark: settings.theme === "dark",
@@ -188,7 +189,7 @@ export function migrate(x: any = {}): Resume {
   add(
     "summary",
     "Summary",
-    [{ text: x.summary || "" }],
+    x.summary ? [{ text: x.summary }] : [],
     "Summary",
     fields.summary === false,
   );

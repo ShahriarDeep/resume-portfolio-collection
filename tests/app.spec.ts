@@ -35,13 +35,13 @@ test("invite, login, editing, isolation, sharing and export", async ({
   await page.getByRole("button", { name: "Log in" }).click();
   await page.getByText("Import backup").click();
   await page.getByLabel("Studio v3 or Folio JSON").setInputFiles("sample.json");
-  await expect(page.locator("article h1")).toHaveText("Aarav Mehta");
+  await expect(page.locator("article h1")).toHaveText("Shams Nasif");
 
   expect((await (await page.request.get("/api/studio")).json()).rows[0].access).toBe("private");
   const name = page.getByLabel("name", { exact: true });
   await name.fill("First draft");
   await page.getByRole("button", { name: "Undo" }).click();
-  await expect(name).toHaveValue("Aarav Mehta");
+  await expect(name).toHaveValue("Shams Nasif");
   await expect(page.getByRole("status")).toContainText("Saved");
   await page.getByRole("button", { name: "Redo" }).click();
   await expect(name).toHaveValue("First draft");
@@ -52,7 +52,7 @@ test("invite, login, editing, isolation, sharing and export", async ({
   const link = "/p/test-" + stamp;
   await expect(page.locator('aside a[href$="' + link + '"]')).toBeVisible();
   const row = (await (await page.request.get("/api/studio")).json()).rows[0];
-  expect(row.body.sections.find((s: {kind:string}) => s.kind === "Experience").items).toHaveLength(3);
+  expect(row.body.sections.find((s: {kind:string}) => s.kind === "Experience").items).toHaveLength(0);
   expect(row.body.name).toBe("Test Author");
   const guest = await browser.newPage({ baseURL: "http://localhost:3000" });
   await guest.goto(link);
@@ -114,7 +114,12 @@ async function checkFilesAndDeletion(page: Page, browser: Browser) {
   expect(upload.ok()).toBeTruthy();
   const file = (await upload.json()).id;
   const r = (await (await page.request.get("/api/studio")).json()).rows[0];
+  r.body.email = "private@example.org";
   r.body.show = [];
+  r.body.sections[1].items.push({
+    title: "Attachment test", text: "", role: "", date: "", tools: "", results: "",
+    video: "", link: "", hidden: false, files: [], visible: []
+  });
   r.body.sections[1].items[0].files = [file];
   r.access = "public";
   r.slug = "files-" + id;
@@ -131,6 +136,10 @@ async function checkFilesAndDeletion(page: Page, browser: Browser) {
   expect(
     await (await visitor.request.get("/p/" + r.slug)).text(),
   ).not.toContain(r.body.email);
+  const publicPage = await visitor.newPage();
+  await publicPage.goto("/p/" + r.slug);
+  await publicPage.getByText("View details", {exact:false}).first().click();
+  await expect(publicPage.locator("details[open]")).toHaveCount(1);
   r.body.sections[1].items[0].visible = [file];
   r.revision++;
   expect(
@@ -147,6 +156,7 @@ async function checkFilesAndDeletion(page: Page, browser: Browser) {
       (await visitor.request.get(url + "&slug=" + r.slug)).status(),
     )
     .toBe(404);
+
   await visitor.close();
 }
 
@@ -158,11 +168,10 @@ test("reduced motion, templates and mobile layout", async ({page})=>{
  for(const name of ["Ledger","Column","Terminal","Folio","Offset","Stack","Orbit","Sculpt"]){
  await gallery.getByRole("button",{name:new RegExp(name)}).click()
  await expect(gallery.locator("article")).toHaveClass(new RegExp(name))
- await expect(gallery.locator("h1")).toHaveText("Aarav Mehta")
+ await expect(gallery.locator("h1")).toHaveText("Shams Nasif")
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy()
  }
  await expect(gallery.locator("canvas")).toHaveCount(0)
- await gallery.getByText("View details",{exact:false}).first().click()
- await expect(gallery.locator("details[open]")).toHaveCount(1)
+ await expect(gallery.getByRole("link",{name:"LinkedIn"})).toHaveAttribute("href","https://www.linkedin.com/in/shams-nasif")
 })
 

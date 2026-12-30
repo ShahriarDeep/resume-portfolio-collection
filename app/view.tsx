@@ -57,14 +57,14 @@ export function View({ d, slug }: { d: Resume; slug?: string }) {
         </div>
         {d.photo && <img width="108" alt="" src={file(d.photo, slug)} />}
         <h1>{d.name || "Your name"}</h1>
-        <h2>{d.title}</h2>
+        {d.title && <h2>{d.title}</h2>}
         <div className="row">
           {contacts.map(
             (k) =>
               d[k] &&
               (["linkedin", "github", "email"].includes(k) ? (
                 <a key={k} href={k === "email" ? "mailto:" + d[k] : d[k]}>
-                  {k === "email" ? d[k] : k}
+                  {k === "email" ? d[k] : k === "linkedin" ? "LinkedIn" : "GitHub"}
                 </a>
               ) : (
                 <span key={k}>{d[k]}</span>

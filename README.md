@@ -20,7 +20,7 @@ npm ci
 npm run dev
 ```
 
-Open http://localhost:3000 and choose Sign up. Use sample creates a private copy of the fictional Aarav Mehta profile. For a production build use npm run build followed by npm start. SQLite tables initialize automatically. If the native driver cannot install, use Docker or install Python 3, make and a C++ compiler.
+Open http://localhost:3000 and choose Sign up. Use sample creates a private copy of the Shams Nasif starter profile. The name is inferred from the LinkedIn URL. No work history, credentials or contact information beyond the profile link was supplied. Orbit opens by default in the gallery. For a production build use npm run build followed by npm start. SQLite tables initialize automatically. If the native driver cannot install, use Docker or install Python 3, make and a C++ compiler.
 
 ## Deploy one container
 
