@@ -9,3 +9,4 @@ tests
 *.sqlite*
 test-results
 playwright-report
+.pages-build

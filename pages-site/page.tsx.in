@@ -1,0 +1,33 @@
+"use client";
+import { useState } from "react";
+import { View } from "./view";
+import { designs, schema, clean } from "./model";
+import data from "../sample.json";
+
+const profile = clean(schema.parse(data));
+
+export default function Portfolio() {
+  const [design, choose] = useState(profile.design);
+  const [dark, toggle] = useState(profile.dark);
+  const [motion, animate] = useState(profile.motion);
+  return (
+    <main>
+      <nav aria-label="Portfolio controls">
+        <a className="brand" href="#profile">◒ {profile.name}</a>
+        <label>Template{" "}
+          <select style={{display:"inline-block",width:"auto"}} value={design}
+            onChange={event => choose(event.target.value)}>
+            {designs.map(name => <option key={name}>{name}</option>)}
+          </select>
+        </label>
+        <button onClick={() => toggle(!dark)}>{dark ? "Light" : "Dark"} theme</button>
+        <button onClick={() => animate(!motion)}>{motion ? "Pause" : "Enable"} motion</button>
+        <button onClick={() => window.print()}>Print / PDF</button>
+      </nav>
+      <div id="profile">
+        <View key={design} d={{ ...profile, design, dark, motion }} />
+      </div>
+      <footer><a href="#top">Back to top ↑</a></footer>
+    </main>
+  );
+}

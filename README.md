@@ -83,3 +83,9 @@ npm test
 ```
 
 The branch workflow runs ESLint, TypeScript, a production dependency audit, a production build, Playwright with the runner’s Chrome, and a Docker startup test. Test fixtures are fictional. Check focus order, contrast, screen-reader labels, reduced motion, mobile layouts and physical print output on target devices before release.
+
+## Public portfolio on GitHub Pages
+
+[Visit the public portfolio](https://shahriardeep.github.io/resume-portfolio-collection/). GitHub Pages serves the root of the separate gh-pages branch. It shows the published snapshot of sample.json, with the eight template choices, theme, motion controls and browser printing. Changes saved in a private studio never sync automatically.
+
+To rebuild, use Node 22.18 or newer, run npm ci and then bash pages-site/build.sh on Linux. Review .pages-build/out before publishing. Only the contents of out, including .nojekyll, belong at the root of gh-pages. The script filters hidden sections and entries and refuses direct contact fields and local attachments. Review free text and links for sensitive content too. Keep the studio and its data on the server.
