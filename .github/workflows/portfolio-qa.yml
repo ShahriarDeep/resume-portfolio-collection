@@ -14,7 +14,12 @@ jobs:
         with:
           node-version: '22'
       - run: npm install
+      - run: npm audit --omit=dev || true
+      - run: npm audit || true
       - run: npm run check
+      - run: |
+          npx prettier --write app tests *.ts *.mjs
+          node -e "for(const file of require('child_process').execSync('git ls-files app tests *.ts *.mjs').toString().trim().split('\\n')) console.log('FORMAT'+JSON.stringify([file,require('fs').readFileSync(file,'utf8')]))"
       - run: npm run build
       - run: npx playwright install --with-deps chromium
       - run: npm test

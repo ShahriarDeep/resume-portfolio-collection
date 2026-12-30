@@ -30,7 +30,7 @@ const update=z.object({id:z.uuid().optional(),revision:z.number().int().optional
 export async function POST(r:Request){
  if(r.headers.get('origin')!==new URL(process.env.BETTER_AUTH_URL!).origin)return fail('Wrong origin',403)
  const size=Number(r.headers.get('content-length'))
- if((!size&&!r.body)||size>5242880)return fail('Maximum 5 MiB',413)
+ if(!Number.isSafeInteger(size)||size<=0||size>5242880)return fail('Maximum 5 MiB',413)
  const type=r.headers.get('content-type')||''
  const x=type.includes('application/json')?await r.json():null
  if(x?.invite!==undefined){

@@ -18,7 +18,7 @@ export function clean(data:Resume){
  for(const s of d.sections){
  s.items=s.items.filter(i=>!i.hidden)
  for(const i of s.items){i.visible=i.files=i.files.filter(f=>i.visible.includes(f))
- if(!d.details)Object.assign(i,{tools:'',video:'',files:[],visible:[]})}
+ if(!d.details)Object.assign(i,{tools:'',video:'',results:'',files:[],visible:[]})}
  }
  return d
 }
@@ -31,10 +31,10 @@ export function migrate(x:any={}):Resume{
  function add(key:string,kind:string,items:any[],title=kind,hidden=sec[key]===false){
  d.sections.push({kind,title:settings.labels?.[key]||title,hidden,items:items.map(i=>({...blank,...i}))})}
  add('summary','Summary',[{text:x.summary||''}],'Summary',fields.summary===false)
- const jobs=(x.jobs||[]).map((j:any)=>({title:j.co,role:j.role,date:[j.dt,j.loc].filter(Boolean).join(' · '),text:j.pts.join('\n'),tools:j.tools.join(', '),results:settings.details===false?'':j.blog,hidden:!!j.hidden}))
+ const jobs=(x.jobs||[]).map((j:any)=>({title:j.co,role:j.role,date:[j.dt,j.loc].filter(Boolean).join(' · '),text:j.pts.join('\n'),tools:j.tools.join(', '),results:j.blog||'',hidden:!!j.hidden}))
  add('experience','Experience',jobs)
  for(const [key,kind] of Object.entries({education:'Education',skills:'Skills',projects:'Projects',certifications:'Certifications',languages:'Languages',stats:'Highlights',journal:'Journal'})){
- const items=(x[key]||[]).map((a:any)=>typeof a==='string'?{title:a}:{title:a[0],text:String(a[1]??'')+(key==='skills'?'%':''),results:key==='projects'?jobs[x.jobs.findIndex((j:any)=>j.id===a[2])]?.results||'':''})
+ const items=(x[key]||[]).map((a:any)=>typeof a==='string'?{title:a}:{title:a[0],text:String(a[1]??'')+(key==='skills'?'%':''),results:key==='projects'&&!x.jobs.find((j:any)=>j.id===a[2])?.hidden?jobs[x.jobs.findIndex((j:any)=>j.id===a[2])]?.results||'':''})
  if(key==='skills'&&x.tools?.length)items.push({title:'Tools',text:x.tools.join(', ')})
  if(items.length||!x.name)add(key,kinds.includes(kind)?kind:'Custom',items,kind)}
  for(const p of x.custom||[])add(p.id,'Custom',[{text:p.body}],p.title,p.visible===false)

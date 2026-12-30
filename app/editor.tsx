@@ -14,6 +14,7 @@ function Sort<T extends ListItem>({list,apply,children,name}:{list:T[],apply:(it
 }
 export default function Editor({initial,close}:{initial:Row,close:()=>void}){
  const [row,set]=useState(initial),[status,say]=useState('Saved'),[past,back]=useState<Row[]>([]),[future,forward]=useState<Row[]>([]),[kind,select]=useState('Experience'),[job,match]=useState(''),[qr,show]=useState(''),[paper,size]=useState('A4'),[error,warn]=useState('')
+ const [busy,lock]=useState(false)
  const rev=useRef(initial.revision),queue=useRef(Promise.resolve()),last=useRef(initial)
  const d=row.body,p=clean(d),live=row.access!=='private'&&row.slug?location.origin+'/p/'+row.slug:''
  function change(r:Row){back([...past.slice(-59),row]);forward([]);set(r)}
@@ -30,7 +31,7 @@ export default function Editor({initial,close}:{initial:Row,close:()=>void}){
  },[row])
  useEffect(()=>{function prevent(e:BeforeUnloadEvent){if(status!=='Saved')e.preventDefault()}window.addEventListener('beforeunload',prevent);return()=>window.removeEventListener('beforeunload',prevent)},[status])
  useEffect(()=>{let ok=true;show('');if(live)void import('qrcode').then(q=>q.toDataURL(live)).then(url=>{if(ok)show(url)});return()=>{ok=false}},[live])
- async function run(fn:()=>Promise<void>){warn('');try{await fn()}catch(e){warn(String(e))}}
+ async function run(fn:()=>Promise<void>){warn('');lock(true);try{await fn()}catch(e){warn(String(e))}finally{lock(false)}}
  const words=Array.from(new Set(job.toLowerCase().match(/[a-z0-9+#.-]{4,}/g)||[]))
  const content=[p.name,p.title,p.email,...p.sections.flatMap(s=>s.items.flatMap(i=>[i.title,i.role,i.tools,i.results,i.text]))].join(' ').toLowerCase()
  const missing=words.filter(w=>!content.includes(w))
@@ -45,7 +46,7 @@ export default function Editor({initial,close}:{initial:Row,close:()=>void}){
  <button disabled={!past.length} onClick={()=>{forward([row,...future]);set(past.at(-1)!);back(past.slice(0,-1))}}>Undo</button>
  <button disabled={!future.length} onClick={()=>{back([...past,row]);set(future[0]);forward(future.slice(1))}}>Redo</button>
  <span role="status">{status} · {score}% complete</span><span role="alert">{error}</span></nav>
- <div className="workspace"><aside>
+ <div className="workspace"><aside><fieldset disabled={busy}>
  {field('Resume label',d.label,label=>patch({label}))}
  {options('Type',d.type,types,type=>patch({type}))}
  <details open><summary>Personal information</summary>
@@ -86,5 +87,5 @@ export default function Editor({initial,close}:{initial:Row,close:()=>void}){
  {options('Page size',paper,['A4','Letter'],size)}
  <button onClick={()=>print()}>Print / PDF</button>
  {['ATS PDF','DOCX','Website ZIP','Backup JSON'].map(mode=><button key={mode} onClick={()=>run(async()=>{const mod=await import('./export');if(mode==='Backup JSON')mod.download('private.json',new Blob([JSON.stringify(d)]));else await mod.exportFile(mode,p,live,paper==='Letter')})}>{mode}</button>)}</details>
- </aside><div><View d={p} slug={live?row.slug!:undefined}/></div></div></main>
+ </fieldset></aside><div><View d={p} slug={live&&status==='Saved'?row.slug!:undefined}/></div></div></main>
 }
