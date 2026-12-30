@@ -16,7 +16,7 @@ export default function Page(){
  const saved=await api(r);await reload();edit({...r,...saved})
  }
  if(active)return <Editor initial={active} close={()=>{edit(undefined);void run(reload)}}/>
- return <main><nav><a className="brand" href="/">◒ Folio</a><a href="#gallery">Templates</a>{rows?<button onClick={()=>run(async()=>{await auth.signOut();await reload()})}>Log out</button>:<a href="#account">Log in</a>}</nav>
+ return <main><nav><a className="brand" href="/">◒ Folio</a><a href="#gallery">Templates</a>{rows?<button onClick={()=>run(async()=>{const r=await auth.signOut();if(r.error)throw Error(r.error.message);change('Log in');await reload()})}>Log out</button>:<a href="#account">Log in</a>}</nav>
  <p role="status">{msg}</p>
  {rows===undefined?<p>Loading account…</p>:rows?<section><h1>My resumes</h1>
  <div className="row"><label>Resume type<select value={type} onChange={e=>choose(e.target.value)}>{types.map(t=><option key={t}>{t}</option>)}</select></label>

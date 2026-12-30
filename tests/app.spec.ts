@@ -48,3 +48,42 @@ test('invite, login, editing, isolation, sharing and export',async({page,browser
  await expect.poll(async()=> (await guest.request.get(link)).status()).toBe(404)
  await guest.close()
 })
+test.beforeEach(async ({ page }) => {
+ page.setDefaultTimeout(9000)
+ page.on('pageerror',error=>console.error(error.message))
+ page.on('response',async res=>{
+ if(res.status()>=400&&res.url().includes('/api/'))console.log(res.status(),new URL(res.url()).pathname,(await res.text().catch(()=>'')).slice(0,200))
+ })
+})
+
+test('private file ownership, redaction, published media and account removal',async({page,browser})=>{
+ const id=Date.now()
+ await register(page,'files'+id+'@example.org')
+ await page.getByText('Use sample').click()
+ await expect(page.getByText('Personal information')).toBeVisible()
+ const headers={origin:'http://localhost:3000'}
+ const upload=await page.request.post('/api/studio',{headers:{...headers,'Content-Type':'application/pdf'},data:Buffer.from('%PDF-1.4\n%%EOF')})
+ expect(upload.ok()).toBeTruthy()
+ const file=(await upload.json()).id
+ const r=(await (await page.request.get('/api/studio')).json()).rows[0]
+ r.body.show=[]
+ r.body.sections[1].items[0].files=[file]
+ r.access='public'
+ r.slug='files-'+id
+ const save=await page.request.post('/api/studio',{headers,data:r})
+ expect(save.ok()).toBeTruthy()
+ const visitor=await browser.newContext({baseURL:'http://localhost:3000'})
+ const url='/api/studio?file='+file
+ expect((await visitor.request.get(url)).status()).toBe(404)
+ expect((await visitor.request.get(url+'&slug='+r.slug)).status()).toBe(404)
+ expect(await (await visitor.request.get('/p/'+r.slug)).text()).not.toContain(r.body.email)
+ r.body.sections[1].items[0].visible=[file]
+ r.revision++
+ expect((await page.request.post('/api/studio',{headers,data:r})).ok()).toBeTruthy()
+ expect((await visitor.request.get(url+'&slug='+r.slug)).ok()).toBeTruthy()
+ await page.getByRole('button',{name:'Dashboard'}).click()
+ page.once('dialog',dialog=>dialog.accept())
+ await page.getByRole('button',{name:'Delete account'}).click()
+ await expect.poll(async()=> (await visitor.request.get(url+'&slug='+r.slug)).status()).toBe(404)
+ await visitor.close()
+})
