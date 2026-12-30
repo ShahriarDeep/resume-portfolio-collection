@@ -1,4 +1,4 @@
-import { test, expect, Page } from "@playwright/test";
+import { test, expect, Page, Browser } from "@playwright/test";
 const password = "fictional-passphrase-123";
 async function register(page: Page, email: string) {
   await page.goto("/");
@@ -84,6 +84,9 @@ test("invite, login, editing, isolation, sharing and export", async ({
     .poll(async () => (await guest.request.get(link)).status())
     .toBe(404);
   expect(await (await guest.request.get(link)).text()).not.toContain("Test Author");
+  await test.step("Private file ownership, publication, redaction and deletion", () =>
+    checkFilesAndDeletion(guest, browser),
+  );
   await guest.close();
 });
 test.beforeEach(async ({ page }) => {
@@ -99,12 +102,8 @@ test.beforeEach(async ({ page }) => {
   });
 });
 
-test("private file ownership, redaction, published media and account removal", async ({
-  page,
-  browser,
-}) => {
+async function checkFilesAndDeletion(page: Page, browser: Browser) {
   const id = Date.now();
-  await register(page, "files" + id + "@example.org");
   await page.getByText("Use sample").click();
   await expect(page.getByText("Personal information")).toBeVisible();
   const headers = { origin: "http://localhost:3000" };
@@ -149,7 +148,7 @@ test("private file ownership, redaction, published media and account removal", a
     )
     .toBe(404);
   await visitor.close();
-});
+}
 
 test("reduced motion, templates and mobile layout", async ({page})=>{
  await page.setViewportSize({width:390,height:844})
