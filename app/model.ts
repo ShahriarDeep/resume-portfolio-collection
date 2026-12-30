@@ -27,7 +27,7 @@ export function migrate(x:any={}):Resume{
  const settings=x.settings||{}, sec=settings.sections||{}, fields=settings.fields||{}
  const d:Resume={name:'',title:'',email:'',phone:'',location:'',linkedin:'',github:'',photo:'',show:[],label:x.name||'Untitled',type:'Designer',design:'Ledger',accent:settings.accent||'#ed7739',dark:settings.theme==='dark',split:settings.layout==='double',motion:settings.motion!==false,details:settings.details!==false,gap:24,font:'Arial',sections:[]}
  for(const k of ['name','title',...contacts] as const) d[k]=x[k]||''
- d.show=contacts.filter(k=>fields[k]!==false&&sec.contact!==false)
+ d.show=x.name?contacts.filter(k=>fields[k]!==false&&sec.contact!==false):[]
  function add(key:string,kind:string,items:any[],title=kind,hidden=sec[key]===false){
  d.sections.push({kind,title:settings.labels?.[key]||title,hidden,items:items.map(i=>({...blank,...i}))})}
  add('summary','Summary',[{text:x.summary||''}],'Summary',fields.summary===false)

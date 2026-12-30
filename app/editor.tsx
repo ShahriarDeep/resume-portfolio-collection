@@ -15,7 +15,7 @@ function Sort<T extends ListItem>({list,apply,children,name}:{list:T[],apply:(it
 export default function Editor({initial,close}:{initial:Row,close:()=>void}){
  const [row,set]=useState(initial),[status,say]=useState('Saved'),[past,back]=useState<Row[]>([]),[future,forward]=useState<Row[]>([]),[kind,select]=useState('Experience'),[job,match]=useState(''),[qr,show]=useState(''),[paper,size]=useState('A4'),[error,warn]=useState('')
  const rev=useRef(initial.revision),queue=useRef(Promise.resolve()),last=useRef(initial)
- const d=row.body,p=clean(d),live=row.access!=='private'&&row.slug?window.location.origin+'/p/'+row.slug:''
+ const d=row.body,p=clean(d),live=row.access!=='private'&&row.slug?location.origin+'/p/'+row.slug:''
  function change(r:Row){back([...past.slice(-59),row]);forward([]);set(r)}
  function patch(x:Partial<Resume>){change({...row,body:{...d,...x}})}
  useEffect(()=>{
@@ -56,7 +56,7 @@ export default function Editor({initial,close}:{initial:Row,close:()=>void}){
  {([...contacts,'photo'] as const).map(k=><div key={k}>{toggle(k,d.show.includes(k),v=>patch({show:v?[...d.show,k]:d.show.filter(a=>a!==k)}))}</div>)}</details>
  <details><summary>Design</summary>
  {options('Template',d.design,designs,design=>patch({design}))}
- {options('Font',d.font,['Arial','Georgia','monospace'],font=>patch({font}))}
+ {options('Font',d.font,['Arial','Georgia','monospace'],font=>patch({font:font as Resume['font']}))}
  <label>Accent<input type="color" value={d.accent} onChange={e=>patch({accent:e.target.value})}/></label>
  <label>Spacing<input type="range" min="8" max="48" value={d.gap} onChange={e=>patch({gap:+e.target.value})}/></label>
  {(['dark','split','motion','details'] as const).map(k=><div key={k}>{toggle(k,d[k],v=>patch({[k]:v}))}</div>)}</details>

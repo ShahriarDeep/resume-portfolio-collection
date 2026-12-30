@@ -25,7 +25,7 @@ export function View({d,slug}:{d:Resume,slug?:string}){
  <div><h3>{i.title}</h3><p>{i.role}</p><p>{i.tools}</p><p>{i.results||i.text}</p>
  {i.link&&<a href={i.link}>Project link</a>} {i.video&&<a href={i.video}>Watch video</a>}
  {i.files.map((f,k)=><figure key={f}><img loading="lazy" alt="" src={file(f,slug)} onError={e=>e.currentTarget.hidden=true}/><a href={file(f,slug)}>Open attachment {k+1}</a></figure>)}</div></details>:<p>{i.results} {i.link&&<a href={i.link}>Website</a>}</p>}
- {slug&&d.details&&<a className="printlink" href={'/p/'+slug+'#work-'+n+'-'+j}>Online details</a>}</div>)}</motion.section>)}</div></article>
+ {slug&&d.details&&(['Experience','Certifications','Projects'].includes(s.kind)||i.files.length||i.tools||i.link||i.video||i.results)&&<a className="printlink" href={'/p/'+slug+'#work-'+n+'-'+j}>Online details</a>}</div>)}</motion.section>)}</div></article>
 }
 export function Public({d,slug}:{d:Resume,slug:string}){
  const [dark,set]=useState(d.dark)
