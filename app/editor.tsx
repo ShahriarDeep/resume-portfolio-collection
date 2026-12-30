@@ -46,10 +46,10 @@ export default function Editor({initial,close}:{initial:Row,close:()=>void}){
  <button disabled={!past.length} onClick={()=>{forward([row,...future]);set(past.at(-1)!);back(past.slice(0,-1))}}>Undo</button>
  <button disabled={!future.length} onClick={()=>{back([...past,row]);set(future[0]);forward(future.slice(1))}}>Redo</button>
  <span role="status">{status} · {score}% complete</span><span role="alert">{error}</span></nav>
- <div className="workspace"><aside><fieldset disabled={busy}>
+ <div className="workspace"><aside><fieldset className="min-w-0" disabled={busy}>
  {field('Resume label',d.label,label=>patch({label}))}
  {options('Type',d.type,types,type=>patch({type}))}
- <details open><summary>Personal information</summary>
+ <details open><summary>Personal information</summary><p>Start with your name and professional title. For social profiles, use a full URL.</p>
  {(['name','title',...contacts] as const).map(k=><div key={k}>{field(k,d[k],v=>patch({[k]:v}))}</div>)}
  <label>Photo<input type="file" accept="image/png,image/jpeg" onChange={e=>{const f=e.target.files?.[0];if(f)void run(async()=>patch({photo:await upload(f)}))}}/></label>
  {d.photo&&<button onClick={()=>patch({photo:''})}>Remove photo</button>}
@@ -61,14 +61,14 @@ export default function Editor({initial,close}:{initial:Row,close:()=>void}){
  <label>Accent<input type="color" value={d.accent} onChange={e=>patch({accent:e.target.value})}/></label>
  <label>Spacing<input type="range" min="8" max="48" value={d.gap} onChange={e=>patch({gap:+e.target.value})}/></label>
  {(['dark','split','motion','details'] as const).map(k=><div key={k}>{toggle(k,d[k],v=>patch({[k]:v}))}</div>)}</details>
- <h2>Sections</h2>
+ <h2>Sections</h2><p>Open a section to edit it. Drag its heading or use the arrows to reorder.</p>
  <Sort list={d.sections} name="s" apply={sections=>patch({sections})}>{(section,n)=>{
  const update=(v:Partial<typeof section>)=>patch({sections:d.sections.map((x,j)=>n===j?{...x,...v}:x)})
- return <>{field('Section heading',section.title,title=>update({title}))}
+ return <>{toggle('Include in print and documents',section.print!==false,print=>update({print}))}{field('Section heading',section.title,title=>update({title}))}
  <Sort list={section.items} name={'i'+n+'-'} apply={items=>update({items})}>{(item,j)=>{
  const modify=(v:Partial<typeof item>)=>update({items:section.items.map((x,i)=>i===j?{...x,...v}:x)})
  return <>{(['title','role','date','text','tools','results','link','video'] as const).map(k=><div key={k}>{field(({text:'Description',link:'External URL',video:'Video URL'} as Record<string,string>)[k]||k,item[k],v=>modify({[k]:v}),k==='text'||k==='results')}</div>)}
- <label>Attach PNG, JPEG or PDF<input type="file" accept="image/png,image/jpeg,application/pdf" onChange={e=>{const f=e.target.files?.[0];if(f)void run(async()=>modify({files:[...item.files,await upload(f)]}))}}/></label>
+ <p>Describe your role, tools and measurable results. Use full links beginning with https://.</p><label>Attach PNG, JPEG or PDF<input type="file" accept="image/png,image/jpeg,application/pdf" onChange={e=>{const f=e.target.files?.[0];if(f)void run(async()=>modify({files:[...item.files,await upload(f)]}))}}/></label>
  {item.files.map((id,i)=><div key={id}><a href={file(id)}>File {i+1}</a>{toggle('Include attachment',item.visible.includes(id),v=>modify({visible:v?[...item.visible,id]:item.visible.filter(f=>f!==id)}))}<button onClick={()=>modify({files:item.files.filter(f=>f!==id),visible:item.visible.filter(f=>f!==id)})}>Detach</button></div>)}</>
  }}</Sort><button onClick={()=>update({items:[...section.items,blank]})}>Add entry</button></>
  }}</Sort>
@@ -84,8 +84,10 @@ export default function Editor({initial,close}:{initial:Row,close:()=>void}){
  {field('Job description',job,match,true)}
  {words.length>0&&<p>{Math.round(100-100*missing.length/words.length)}% match. Missing keywords {missing.join(', ')}</p>}</details>
  <details><summary>Export</summary>
+ {toggle('Show print button on shared page',d.pdfButton!==false,pdfButton=>patch({pdfButton}))}
+ {toggle('Compact print layout',!!d.compact,compact=>patch({compact}))}
  {options('Page size',paper,['A4','Letter'],size)}
  <button onClick={()=>print()}>Print / PDF</button>
- {['ATS PDF','DOCX','Website ZIP','Backup JSON'].map(mode=><button key={mode} onClick={()=>run(async()=>{const mod=await import('./export');if(mode==='Backup JSON')mod.download('private.json',new Blob([JSON.stringify(d)]));else await mod.exportFile(mode,p,live,paper==='Letter')})}>{mode}</button>)}</details>
+ {['ATS PDF','DOCX','Website ZIP','Backup JSON'].map(mode=><button key={mode} onClick={()=>run(async()=>{const mod=await import('./export');if(mode==='Backup JSON')await mod.privateBackup(d);else await mod.exportFile(mode,p,live,paper==='Letter')})}>{mode}</button>)}</details>
  </fieldset></aside><div><View d={p} slug={live&&status==='Saved'?row.slug!:undefined}/></div></div></main>
 }

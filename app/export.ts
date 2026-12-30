@@ -5,7 +5,7 @@ export function download(name:string,blob:Blob){
 export function lines(d:Resume,base:string){
  const rows=[d.name,d.title,...contacts.map(k=>d[k])]
  d.sections.forEach((s,n)=>{
- if(!s.items.length)return
+ if(!s.items.length||s.print===false)return
  rows.push((s.kind==='Custom'?s.title:s.kind).toUpperCase())
  s.items.forEach((i,j)=>{
  rows.push(i.title,i.role,i.date,i.text,i.tools,i.results,i.link,i.video)
@@ -53,4 +53,20 @@ export async function exportFile(mode:string,d:Resume,base:string,letter:boolean
  files['index.html']=strToU8('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Portfolio</title><style>'+css+'</style><main>'+node.outerHTML+'</main></html>')
  download('website.zip',new Blob([new Uint8Array(zipSync(files))]))
  }
+}
+export async function privateBackup(d:Resume){
+ const {attachments}=await import('./model')
+ const media:Record<string,string>={}
+ for(const id of new Set(attachments(d))){
+ const res=await fetch('/api/studio?file='+id)
+ if(!res.ok)throw Error('Cannot back up missing file')
+ const blob=await res.blob()
+ media[id]=await new Promise<string>((resolve,reject)=>{
+ const reader=new FileReader()
+ reader.onload=()=>resolve(String(reader.result))
+ reader.onerror=()=>reject(Error('Reading attachment failed'))
+ reader.readAsDataURL(blob)
+ })
+ }
+ download('private.json',new Blob([JSON.stringify({resume:d,media})],{type:'application/json'}))
 }

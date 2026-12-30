@@ -50,7 +50,7 @@ summary{padding:6px 0}
 .paper details>div{padding:18px;border-left:3px solid var(--accent)}
 .paper figure img{max-height:360px}
 .printlink{display:none}
-.Ledger section{display:grid;grid-template-columns:25% 1fr;gap:10px}.Ledger .entry{grid-column:2}
+.Ledger section{display:grid;grid-template-columns:25% 1fr;gap:10px}.Ledger.split section{display:block}.Ledger .entry{grid-column:2}
 .Column{border-left:16px solid var(--accent)}.Column header{text-align:center;border:0}.Column .row,.Column img{justify-content:center;margin:auto}
 .Column .chapters,.split .chapters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5% 6%;row-gap:0}
 .Terminal{background-image:linear-gradient(#8881 1px,transparent 1px);background-size:100% 26px}
@@ -71,12 +71,14 @@ summary{padding:6px 0}
 @page{size:A4;margin:14mm}
 @media print{
  :root,body,main,.workspace,.paper{display:block!important;background:white;padding:0!important;margin:0!important;overflow:visible!important;max-width:none!important;animation:none!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}
- nav,aside,footer,canvas,.paper details{display:none!important}
+ .paper.compact{--space:8px!important;font-size:9pt}
+ .paper.compact h1{font-size:22pt}
+ .paper .screenOnly,nav,aside,footer,canvas,.paper details{display:none!important}
  .paper{background:var(--bg);font-size:10pt;container-type:normal}
  .paper h1{font-size:32pt}
  .paper header{min-height:auto}
  .paper .art{max-width:35mm;background:radial-gradient(circle at 33% 33%,white,var(--accent) 30%,#151723 75%)}
  .entry,figure{break-inside:avoid}h1,h2,h3{break-after:avoid}
- .paper section{transform:none!important}
+ .paper section{transform:none!important}.paper section,.paper .chapters{break-inside:auto}.paper .entry{translate:none!important}
  .printlink{display:block}
 }

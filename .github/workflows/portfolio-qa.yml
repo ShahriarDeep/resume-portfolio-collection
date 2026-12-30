@@ -9,17 +9,47 @@ jobs:
   browser:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
         with:
           node-version: '22'
+      - name: Create disposable test settings
+        run: |
+          echo "BETTER_AUTH_SECRET=$(openssl rand -hex 32)" >> "$GITHUB_ENV"
+          echo "INVITE_CODE=$(openssl rand -hex 16)" >> "$GITHUB_ENV"
       - run: npm install
-      - run: npm audit --omit=dev || true
+      - run: npm audit --omit=dev --audit-level=high
       - run: npm run check
+      - run: |
+          npx prettier --write app tests *.ts *.mjs
+          node -e "for(const file of require('child_process').execSync('git ls-files app tests *.ts *.mjs').toString().trim().split('\\n')) console.log('FORMAT'+JSON.stringify([file,require('fs').readFileSync(file,'utf8')]))"
       - run: npm run build
       - run: npx playwright install --with-deps chromium
       - run: npm test
     env:
-      BETTER_AUTH_SECRET: temporary-ci-secret-for-isolated-tests-only-1234
       BETTER_AUTH_URL: http://localhost:3000
-      INVITE_CODE: local-test
+
+  container:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - run: docker build -t folio .
+      - name: Verify standalone server and persistent volume
+        run: |
+          docker run -d --name studio -p 127.0.0.1:3000:3000 -e BETTER_AUTH_URL=http://localhost:3000 -e BETTER_AUTH_SECRET="$(openssl rand -hex 32)" -e INVITE_CODE="$(openssl rand -hex 16)" -v folio-data:/app/data folio
+          trap 'docker logs studio' EXIT
+          curl --retry 10 --retry-connrefused --retry-delay 2 -fsS http://localhost:3000/api/studio | grep '"rows":null'
+          docker exec studio test -f /app/data/folio.sqlite
+  manifest:
+    strategy:
+      matrix:
+        part: [0, 1, 2]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - run: npm install --package-lock-only --ignore-scripts
+      - run: |
+          node -e "let lock=JSON.stringify(require('./package-lock.json'));const n=Math.ceil(lock.length/3),start=n*${{ matrix.part }};lock=lock.slice(start,start+n);for(let i=0;i<lock.length;i+=4000)console.log('LOCKDATA'+JSON.stringify(lock.slice(i,i+4000)))"

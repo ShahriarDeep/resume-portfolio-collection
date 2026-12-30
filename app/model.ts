@@ -7,7 +7,7 @@ const short=z.string().trim().max(180), url=z.union([z.literal(''),z.url({protoc
 const file=z.uuid()
 export const entry=z.object({title:short,role:short,date:short,text:z.string().max(6000),tools:z.string().max(500),results:z.string().max(2000),video:url,link:url,hidden:z.boolean(),files:z.array(file).max(12),visible:z.array(file).max(12)})
 export const blank={title:'',role:'',date:'',text:'',tools:'',results:'',video:'',link:'',hidden:false,files:[],visible:[]}
-export const schema=z.object({label:short.min(1),type:z.enum(types),name:short,title:short,email:z.union([z.email(),z.literal('')]),phone:short,location:short,linkedin:url,github:url,photo:z.union([file,z.literal('')]),show:z.array(z.enum([...contacts,'photo'])),design:z.enum(designs),accent:z.string().regex(/^#[0-9a-f]{6}$/i),font:z.enum(['Arial','Georgia','monospace']),gap:z.number().int().min(8).max(48),dark:z.boolean(),split:z.boolean(),motion:z.boolean(),details:z.boolean(),sections:z.array(z.object({kind:z.enum(kinds),title:short,hidden:z.boolean(),items:z.array(entry).max(100)})).max(50)})
+export const schema=z.object({label:short.min(1),type:z.enum(types),name:short,title:short,email:z.union([z.email(),z.literal('')]),phone:short,location:short,linkedin:url,github:url,photo:z.union([file,z.literal('')]),show:z.array(z.enum([...contacts,'photo'])),design:z.enum(designs),accent:z.string().regex(/^#[0-9a-f]{6}$/i),font:z.enum(['Arial','Georgia','monospace']),gap:z.number().int().min(8).max(48),dark:z.boolean(),split:z.boolean(),motion:z.boolean(),details:z.boolean(),pdfButton:z.boolean().optional(),compact:z.boolean().optional(),sections:z.array(z.object({kind:z.enum(kinds),print:z.boolean().optional(),title:short,hidden:z.boolean(),items:z.array(entry).max(100)})).max(50)})
 export type Resume=z.infer<typeof schema>
 export type Item=z.infer<typeof entry>
 export function clean(data:Resume){
@@ -25,11 +25,11 @@ export function clean(data:Resume){
 export function attachments(d:Resume){return [d.photo,...d.sections.flatMap(s=>s.items.flatMap(i=>i.files))].filter(Boolean)}
 export function migrate(x:any={}):Resume{
  const settings=x.settings||{}, sec=settings.sections||{}, fields=settings.fields||{}
- const d:Resume={name:'',title:'',email:'',phone:'',location:'',linkedin:'',github:'',photo:'',show:[],label:x.name||'Untitled',type:'Designer',design:'Ledger',accent:settings.accent||'#ed7739',dark:settings.theme==='dark',split:settings.layout==='double',motion:settings.motion!==false,details:settings.details!==false,gap:24,font:'Arial',sections:[]}
+ const d:Resume={name:'',title:'',email:'',phone:'',location:'',linkedin:'',github:'',photo:'',show:[],label:x.name||'Untitled',type:'Designer',design:'Ledger',accent:settings.accent||'#ed7739',dark:settings.theme==='dark',split:settings.layout==='double',motion:settings.motion!==false,pdfButton:settings.pdfButton!==false,compact:settings.pdfLayout==='compact',details:settings.details!==false,gap:24,font:'Arial',sections:[]}
  for(const k of ['name','title',...contacts] as const) d[k]=x[k]||''
  d.show=x.name?contacts.filter(k=>fields[k]!==false&&sec.contact!==false):[]
  function add(key:string,kind:string,items:any[],title=kind,hidden=sec[key]===false){
- d.sections.push({kind,title:settings.labels?.[key]||title,hidden,items:items.map(i=>({...blank,...i}))})}
+ d.sections.push({kind,print:settings.pdf?.[key]!==false,title:settings.labels?.[key]||title,hidden,items:items.map(i=>({...blank,...i}))})}
  add('summary','Summary',[{text:x.summary||''}],'Summary',fields.summary===false)
  const jobs=(x.jobs||[]).map((j:any)=>({title:j.co,role:j.role,date:[j.dt,j.loc].filter(Boolean).join(' · '),text:j.pts.join('\n'),tools:j.tools.join(', '),results:j.blog||'',hidden:!!j.hidden}))
  add('experience','Experience',jobs)
