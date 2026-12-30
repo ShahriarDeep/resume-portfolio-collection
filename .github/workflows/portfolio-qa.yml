@@ -1,7 +1,7 @@
 name: Portfolio QA
 on:
   push:
-    branches: [qa-stage]
+    branches: [folio-studio]
   workflow_dispatch:
 permissions:
   contents: read
