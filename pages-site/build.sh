@@ -5,6 +5,9 @@ site=.pages-build
 mkdir -p "$site/app"
 cp app/{layout.tsx,style.css,view.tsx,model.ts,scene.tsx} "$site/app/"
 cp pages-site/page.tsx.in "$site/app/page.tsx"
+mkdir -p "$site/public"
+cp -R pages-site/assets "$site/public/"
+cat pages-site/portfolio.css >> "$site/app/style.css"
 cp postcss.config.mjs tsconfig.json package.json "$site/"
 # Never bundle the unfiltered source document or the editor database.
 node --experimental-strip-types --input-type=module <<'JS'

@@ -1,0 +1,578 @@
+@font-face {
+  font-family: News;
+  src: url("/resume-portfolio-collection/assets/newsreader.woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: News;
+  src: url("/resume-portfolio-collection/assets/italic.woff2");
+  font-weight: 200 800;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: DM;
+  src: url("/resume-portfolio-collection/assets/dm-sans.woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+.story {
+  --mint: #abf3d7;
+  --bg: #07191d;
+  --line: #c5ede52d;
+  --edge: max(7vw, calc(50vw - 660px));
+  font:
+    400 16px/1.55 DM,
+    sans-serif;
+  color: #f7f6ee;
+  background: var(--bg);
+}
+.story a {
+  text-decoration: none;
+}
+.story button {
+  padding: 0;
+  margin: 0;
+  background: none;
+  border: none;
+  border-radius: 0;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  box-shadow: none;
+  transform: none;
+}
+.story :is(button, a) {
+  transition:
+    background 0.25s,
+    color 0.25s,
+    scale 0.25s;
+}
+.story :focus-visible {
+  outline: 3px solid #ffd690;
+  outline-offset: 5px;
+}
+.story .cover {
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  padding: 0 var(--edge);
+  background: #01101e;
+}
+.story .vista,
+.story .sky,
+.story .cover:before {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
+  object-fit: cover;
+  object-position: 66% 55%;
+}
+.story .cover:before {
+  content: "";
+  z-index: -1;
+  background:
+    linear-gradient(90deg, #01111ebf, transparent 75%),
+    linear-gradient(
+      0deg,
+      #01111ec9,
+      transparent 28%,
+      transparent 78%,
+      #01111e8f
+    );
+}
+.story .sky {
+  background: radial-gradient(
+    360px at var(--x, -500px) var(--y, -500px),
+    #8cffdc18,
+    transparent
+  );
+  pointer-events: none;
+}
+.sky i {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 6px 1px #bfffee;
+}
+.story .mast,
+.story .links,
+.story .controls,
+.story .actions,
+.story .end {
+  display: flex;
+  align-items: center;
+  gap: clamp(20px, 3vw, 52px);
+}
+.story .mast {
+  margin: 0;
+  padding: 24px 0;
+  border-color: var(--line);
+  flex-wrap: nowrap;
+  font-size: 15px;
+  justify-content: space-between;
+  position: relative;
+  z-index: 2;
+}
+.story .mark {
+  margin: 0;
+  font: 500 41px/0.9 News;
+  letter-spacing: -0.09em;
+  padding-top: 7px;
+}
+.story :is(em, .mark span, .over) {
+  color: var(--mint);
+}
+.story .links a:hover,
+.story .actions a:not(.pill):hover {
+  color: var(--mint);
+}
+.story .pill,
+.story .circle,
+.story .actions a,
+.story .textlink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.story .pill,
+.story .circle {
+  border-radius: 100px;
+}
+.story .pill {
+  background: var(--mint);
+  color: #061b20;
+  padding: 16px 25px;
+}
+.story .circle,
+.story .outline {
+  color: white;
+  border: 1px solid #ffffff61;
+  background: #03151c40;
+  backdrop-filter: blur(10px);
+}
+.story .outline {
+  padding: 11px 20px;
+}
+.story .circle {
+  width: 44px;
+  height: 44px;
+}
+.story :is(button, a):is(.circle, .pill):hover {
+  background: white;
+  color: #051e21;
+  scale: 1.04;
+}
+.story .intro {
+  margin: auto 0;
+  padding: clamp(38px, 7vh, 100px) 0 30px;
+}
+.story .over,
+.story .counter {
+  font: 600 12px/1.6 DM;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.story .over b {
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 100%;
+  background: var(--mint);
+  box-shadow: 0 0 0 5px #abf3d726;
+}
+.story h1,
+.story h2,
+.story strong {
+  font:
+    400 clamp(78px, min(9vw, 14vh), 154px)/0.91 News,
+    Georgia,
+    serif;
+  letter-spacing: -0.055em;
+  margin: 38px 0 20px;
+}
+.story h1 em {
+  font-weight: 350;
+}
+.story .intro p {
+  font: 400 clamp(20px, 2vw, 30px)/1.3 DM;
+  letter-spacing: -0.035em;
+  margin: 0 0 34px;
+}
+.story .controls {
+  gap: 12px;
+  padding: 22px 0 34px;
+}
+.story .controls button:first-child {
+  margin-right: auto;
+}
+.story .place {
+  font: italic 20px News;
+  margin-right: 12px;
+}
+.story .counter {
+  font-size: 11px;
+  margin-right: 8px;
+}
+.story .counter i {
+  width: 55px;
+  height: 1px;
+  background: #ffffff70;
+}
+.story .mobile {
+  display: none;
+}
+.story .wrap {
+  margin: 0 var(--edge);
+}
+.story .chapter,
+.story .block,
+.story footer {
+  padding: clamp(75px, 9vw, 150px) 0;
+  border-bottom: 1px solid var(--line);
+}
+.story .chapter {
+  display: grid;
+  grid-template-columns: 30% 1fr;
+  align-items: start;
+}
+.story .chapter > .over {
+  margin-top: 10px;
+}
+.story h2 {
+  font-size: clamp(52px, 5.8vw, 94px);
+  line-height: 1;
+  margin: 0 0 30px;
+}
+.story p,
+.story .project > span:last-child {
+  color: #c5d4d2;
+  max-width: 62ch;
+  font: 400 clamp(17px, 1.38vw, 21px)/1.65 DM;
+  margin: 0 0 20px;
+}
+.story .textlink {
+  color: var(--mint);
+  border-bottom: 1px solid;
+  padding: 8px 0;
+  margin-top: 10px;
+}
+.story .block h2,
+.story footer h2 {
+  margin: 24px 0 40px;
+}
+.story .pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3vw;
+}
+.story .project {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+}
+.story .photo {
+  display: block;
+  overflow: hidden;
+  position: relative;
+  border-radius: 12px;
+  width: 100%;
+  margin-bottom: 28px;
+}
+.story .photo img,
+.story dialog img {
+  width: 100%;
+  aspect-ratio: 1.6;
+  object-fit: cover;
+  transition: scale 0.8s;
+}
+.story .photo .circle {
+  position: absolute;
+  right: 18px;
+  bottom: 18px;
+}
+.story .project:hover img {
+  scale: 1.06;
+}
+.story .project:hover .circle {
+  color: var(--bg);
+  background: var(--mint);
+}
+.story strong {
+  font-size: clamp(30px, 3vw, 48px);
+  line-height: 1.08;
+  margin: 18px 0 8px;
+  display: block;
+  letter-spacing: -0.035em;
+}
+.story details {
+  border-color: var(--line);
+  padding: 24px 0;
+}
+.story details:last-of-type {
+  margin-bottom: 24px;
+}
+.story summary {
+  list-style: none;
+  position: relative;
+  text-decoration: none;
+  font: 400 16px DM;
+  padding-right: 44px;
+}
+.story summary::-webkit-details-marker {
+  display: none;
+}
+.story summary:after {
+  content: "+";
+  position: absolute;
+  right: 0;
+  top: 30%;
+  font: 300 32px DM;
+  color: var(--mint);
+}
+.story details[open] summary:after {
+  content: "−";
+}
+.story details p {
+  margin: 16px 0 0;
+}
+.story footer {
+  display: block;
+  background: #0c292b;
+  padding-bottom: 42px;
+}
+.story .end {
+  border-top: 1px solid var(--line);
+  padding-top: 28px;
+  margin-top: 80px;
+  font-size: 13px;
+  color: #c1d4d0;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.story dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  background: #0b262b;
+  color: white;
+  width: min(92vw, 670px);
+  max-height: 90svh;
+  border-radius: 18px;
+}
+.story dialog::backdrop {
+  background: #001014c9;
+  backdrop-filter: blur(8px);
+}
+.story dialog .circle {
+  position: absolute;
+  right: 14px;
+  top: 14px;
+  font-size: 25px;
+}
+.story dialog img {
+  aspect-ratio: 2.6;
+}
+.story dialog article > div {
+  padding: clamp(24px, 4vw, 48px);
+}
+.story dialog h2 {
+  margin: 20px 0;
+  font-size: 42px;
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+.resumePage nav select {
+  display: inline;
+  width: auto;
+  margin-left: 10px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+  .moving .vista {
+    animation:
+      dawn 1s ease-out,
+      drift 25s ease-in-out infinite alternate;
+  }
+  .moving .sky i {
+    animation: shine 4s ease-in-out infinite alternate;
+  }
+  .moving .intro > * {
+    animation: arrive 0.9s 0.1s both;
+  }
+  .moving .intro h1 {
+    animation-delay: 0.18s;
+  }
+  .moving .intro p {
+    animation-delay: 0.28s;
+  }
+  .moving .intro .actions {
+    animation-delay: 0.4s;
+  }
+  .moving .seen,
+  .moving dialog[open],
+  .moving details[open] p {
+    animation: arrive 0.6s both;
+  }
+}
+@keyframes shine {
+  from {
+    opacity: 0.1;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes dawn {
+  from {
+    opacity: 0.25;
+  }
+}
+@keyframes drift {
+  to {
+    scale: 1.07;
+  }
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+    translate: 0 24px;
+  }
+  to {
+    opacity: 1;
+    translate: 0;
+  }
+}
+@media (max-width: 860px) {
+  .story {
+    --edge: 6vw;
+  }
+  .story .mast {
+    gap: 18px;
+    padding: 16px 0;
+  }
+  .story .mobile {
+    display: block;
+    font-size: 24px;
+  }
+  .story .links {
+    display: none;
+  }
+  .story .expanded {
+    display: grid;
+    gap: 0;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: #09242b;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 12px 22px;
+  }
+  .story .links a {
+    padding: 12px;
+  }
+  .story .outline {
+    margin-left: auto;
+    font-size: 14px;
+    padding: 10px 16px;
+  }
+  .story .chapter {
+    display: block;
+  }
+  .story .chapter > .over {
+    margin-bottom: 22px;
+  }
+  .story .pair {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .story .vista {
+    object-position: 73% 50%;
+  }
+  .story .cover:before {
+    background:
+      linear-gradient(90deg, #021020b8, transparent),
+      linear-gradient(0deg, #021020c9, transparent 44%, #02102066);
+  }
+}
+@media (max-width: 600px) {
+  .story .intro {
+    padding: 48px 0 0;
+    margin: 0 0 auto;
+  }
+  .story .vista {
+    height: 70%;
+    top: auto;
+    object-position: 76% 50%;
+    mask-image: linear-gradient(transparent, #000 38%);
+  }
+  .story h1 {
+    font-size: min(16.2vw, 9.4svh);
+    margin: 26px 0 14px;
+  }
+  .story .intro p {
+    font-size: 19px;
+    margin-bottom: 20px;
+  }
+  .story .actions {
+    gap: 22px;
+  }
+  .story .pill:not(.outline) {
+    padding: 13px 17px;
+    font-size: 14px;
+    gap: 8px;
+  }
+  .story .actions a {
+    font-size: 14px;
+    gap: 6px;
+  }
+  .story .controls {
+    padding: clamp(130px, 22vh, 240px) 0 22px;
+    gap: 8px;
+  }
+  .story .place {
+    font-size: 16px;
+    margin-right: 0;
+  }
+  .story .counter {
+    display: none;
+  }
+  .story .circle {
+    width: 38px;
+    height: 38px;
+  }
+  .story .end {
+    display: grid;
+    gap: 16px;
+  }
+  .story .over {
+    font-size: 10px;
+  }
+}
+@media print {
+  .story {
+    display: none !important;
+  }
+  .resumePage[hidden] {
+    display: block !important;
+  }
+}
