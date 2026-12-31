@@ -7,6 +7,8 @@ cp app/{layout.tsx,style.css,view.tsx,model.ts,scene.tsx} "$site/app/"
 cp pages-site/page.tsx.in "$site/app/page.tsx"
 cp pages-site/cv.tsx.in "$site/app/cv.tsx"
 cp pages-site/employer.tsx.in "$site/app/employer.tsx"
+# Only stage current public assets, never files left by an older build.
+if [ -d "$site/public/assets" ]; then find "$site/public/assets" -maxdepth 1 -type f -delete; fi
 mkdir -p "$site/public"
 cp -R pages-site/assets "$site/public/"
 cat pages-site/portfolio.css pages-site/cv.css >> "$site/app/style.css"

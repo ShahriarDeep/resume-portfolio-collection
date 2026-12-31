@@ -5,7 +5,7 @@
   --line: #193d3629;
   --base: #faf9f4;
   --card: #eef2eb;
-  --scene: url("/resume-portfolio-collection/assets/bay.webp");
+  --scene: url("/resume-portfolio-collection/assets/portrait.webp");
   font:
     400 16px/1.65 DM,
     sans-serif;
@@ -20,7 +20,7 @@
   --line: #95cfc433;
   --base: #07191d;
   --card: #10292c;
-  --scene: url("/resume-portfolio-collection/assets/north.webp");
+  --scene: url("/resume-portfolio-collection/assets/portrait.webp");
 }
 .cvscreen main {
   padding: 0 5vw 6rem;
@@ -128,8 +128,8 @@
 .cvhero:before {
   content: "";
   position: absolute;
-  inset: 0 0 0 24%;
-  background: var(--scene) center 60% / cover;
+  inset: 0 0 0 48%;
+  background: var(--scene) center 39% / cover;
   mask-image: linear-gradient(90deg, transparent, #000 74%);
   z-index: -1;
 }
@@ -373,7 +373,7 @@
     margin-bottom: 42px;
   }
   .cvhero:before {
-    inset: 0 0 0 35%;
+    inset: 0 0 0 48%;
   }
 }
 @media (max-width: 640px) {
@@ -673,5 +673,44 @@
   }
   .printExperience p {
     clear: both;
+  }
+}
+.portrait {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: 50%;
+  width: 125px;
+  aspect-ratio: 1;
+  margin-bottom: 18px;
+}
+.paper header .portrait img,
+.cvprint .portrait img {
+  position: absolute;
+  max-width: none;
+  width: 295%;
+  height: auto;
+  aspect-ratio: auto;
+  border-radius: 0;
+  top: -121%;
+  left: -116%;
+  margin: 0;
+}
+.cvprint .portrait {
+  float: right;
+  width: 56pt;
+  height: 56pt;
+  margin: 0;
+}
+.cvprint header {
+  display: flow-root;
+}
+@media (max-width: 640px) {
+  .cvhero:before {
+    height: 62vw;
+    background-position: 50% 38%;
+  }
+  .cvhero {
+    padding-bottom: 66vw;
   }
 }

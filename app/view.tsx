@@ -8,11 +8,12 @@ export function file(id: string, slug?: string) {
   return "/api/studio?file=" + id + (slug ? "&slug=" + slug : "");
 }
 type WorkImage = React.ComponentType<{title: string}>;
-export function View({ d, slug, employer: Logo, workplace: Office }: {
+export function View({ d, slug, employer: Logo, workplace: Office, portrait }: {
   d: Resume;
   slug?: string;
   employer?: WorkImage;
   workplace?: WorkImage;
+  portrait?: React.ReactNode;
 }) {
   const reduced = useReducedMotion(),
     [gpu, set] = useState(false);
@@ -61,7 +62,7 @@ export function View({ d, slug, employer: Logo, workplace: Office }: {
               <Scene orbit={d.design === "Orbit"} color={d.accent} />
             )}
         </div>
-        {d.photo && <img width="108" alt="" src={file(d.photo, slug)} />}
+        {d.photo ? <img width="108" alt="" src={file(d.photo, slug)} /> : portrait}
         <h1>{d.name || "Your name"}</h1>
         {d.title && <h2>{d.title}</h2>}
         <div className="row">

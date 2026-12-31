@@ -7,10 +7,21 @@ import data from "../sample.json";
 const d = clean(schema.parse(data));
 const list = (type: string) =>
   d.sections.find((s) => s.kind === type)?.items || [];
-const scenes = ["north", "bay", "fields"];
-const captions = ["Oulu, Finland", "Bothnian Bay, Finland", "Rural Bangladesh"];
-const asset = (id: number) =>
-  "/resume-portfolio-collection/assets/" + scenes[id] + ".webp";
+const scenes = ["university", "aurora", "oulu2026"];
+const descriptions = [
+  "Shams Mohammad Nasif holding a certificate at the University of Oulu",
+  "Northern lights over the waterfront",
+  "Shams at the Oulu 2026 sign",
+];
+const gallery = [
+  ["bridge", "Walking across a suspension bridge"],
+  ["rapids", "Sitting beside the rapids"],
+  ["waterfall", "On a hike beside a waterfall"],
+  ["trail", "On a sunlit forest trail"],
+];
+const captions = ["University of Oulu", "Northern lights", "Oulu 2026"];
+const asset = (name: string) =>
+  "/resume-portfolio-collection/assets/" + name + ".webp";
 function Arrow({ angle = 0 }: { angle?: number }) {
   return (
     <svg
@@ -74,13 +85,14 @@ export default function Portfolio() {
             e.currentTarget.style.setProperty("--y", e.clientY + "px");
           }}
         >
-          <img
-            className="vista"
-            key={scene}
-            src={asset(scene)}
-            fetchPriority="high"
-            alt=""
-          />
+          <div className={"frame " + scenes[scene]} key={scene}>
+            <img
+              className="vista"
+              src={asset(scenes[scene])}
+              fetchPriority="high"
+              alt={descriptions[scene]}
+            />
+          </div>
           <div aria-hidden className="sky">
             {Array.from({ length: 48 }, (_, i) => (
               <i
@@ -163,14 +175,14 @@ export default function Portfolio() {
               0{scene + 1} <i /> 03
             </span>
             <button
-              aria-label="Previous landscape"
+              aria-label="Previous photo"
               className="circle"
               onClick={() => setScene((scene + 2) % 3)}
             >
               <Arrow angle={180} />
             </button>
             <button
-              aria-label="Next landscape"
+              aria-label="Next photo"
               className="circle"
               onClick={() => setScene((scene + 1) % 3)}
             >
@@ -180,7 +192,14 @@ export default function Portfolio() {
         </div>
         <div className="wrap">
           <section className="chapter lift" id="about">
-            <div className="over">01 / About</div>
+            <div className="aboutPhoto">
+              <div className="over">01 / About</div>
+              <img
+                src={asset("portrait")}
+                loading="lazy"
+                alt="Shams Mohammad Nasif on a suspension bridge"
+              />
+            </div>
             <div>
               <h2>
                 From Dhaka <em>to Oulu.</em>
@@ -202,6 +221,19 @@ export default function Portfolio() {
                 Education, skills &amp; credentials <Arrow angle={-45} />
               </button>
             </div>
+            <div className="personalGallery">
+              {gallery.map(([file, description]) => (
+                <a
+                  href={asset(file)}
+                  key={file}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={"Open photo: " + description}
+                >
+                  <img loading="lazy" src={asset(file)} alt={description} />
+                </a>
+              ))}
+            </div>
           </section>
           <section id="work" className="block">
             <div className="over">02 / Projects</div>
@@ -219,7 +251,12 @@ export default function Portfolio() {
                   }}
                 >
                   <span className="photo">
-                    <img loading="lazy" src={asset(i + 1)} alt="" />
+                    <img
+                      loading="lazy"
+                      className={i ? "projectLogo" : ""}
+                      src={asset(i ? "ars" : "city-hall")}
+                      alt=""
+                    />
                     <span className="circle">
                       <Arrow angle={-45} />
                     </span>
@@ -274,7 +311,7 @@ export default function Portfolio() {
             </a>
             <div className="end">
               <span>{d.name} · Oulu, Finland</span>
-              <span>AI-generated landscape illustrations</span>
+
               <a href="#top">Back to top ↑</a>
             </div>
           </div>
@@ -294,7 +331,12 @@ export default function Portfolio() {
             >
               ×
             </button>
-            <img src={asset(project + 1)} loading="lazy" alt="" />
+            <img
+              className={project ? "projectLogo" : ""}
+              src={asset(project ? "ars" : "city-hall")}
+              loading="lazy"
+              alt=""
+            />
             <div>
               <div className="over">
                 {work.role} · {work.date}

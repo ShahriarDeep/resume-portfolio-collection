@@ -13,6 +13,13 @@ const templates = [
 ];
 const sections = profile.sections.filter((s) => s.items.length);
 const base = "/resume-portfolio-collection/";
+function Portrait() {
+  return (
+    <span className="portrait">
+      <img alt="Shams Mohammad Nasif" src={base + "assets/portrait.webp"} />
+    </span>
+  );
+}
 const key = "nasif-resume-design";
 const items = (type: string) =>
   sections.find((s) => s.kind === type)?.items || [];
@@ -61,8 +68,9 @@ function Nordic({ active }: { active: string }) {
                   <div className="cvitem" key={n}>
                     {s.kind === "Projects" && (
                       <img
+                        className={n ? "projectLogo" : ""}
                         src={
-                          base + "assets/" + (n ? "fields" : "bay") + ".webp"
+                          base + "assets/" + (n ? "ars" : "city-hall") + ".webp"
                         }
                         loading="lazy"
                         alt=""
@@ -103,6 +111,7 @@ function Printed() {
   return (
     <article className="cvprint">
       <header>
+        <Portrait />
         <div>CURRICULUM VITAE</div>
         <h1>
           Shams Mohammad <em>Nasif</em>
@@ -287,6 +296,7 @@ export default function ResumePage({
             <Nordic active={active} />
           ) : (
             <View
+              portrait={<Portrait />}
               employer={Employer}
               workplace={Workplace}
               d={{ ...profile, design, dark, motion: cv && motion }}
