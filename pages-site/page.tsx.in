@@ -1,5 +1,6 @@
 "use client";
 import { useState, useRef, useEffect } from "react";
+import { Employer, Workplace } from "./employer";
 import ResumePage from "./cv";
 import { schema, clean } from "./model";
 import data from "../sample.json";
@@ -241,12 +242,14 @@ export default function Portfolio() {
               {list("Experience").map((w, i) => (
                 <details key={i} className="lift">
                   <summary>
+                    <Employer title={w.title} />
                     <span className="over">{w.date}</span>
                     <strong>{w.title.split(" · ")[0]}</strong>
                     <span>{w.role}</span>
                   </summary>
                   <p>{w.text}</p>
                   <p>{w.results}</p>
+                  <Workplace title={w.title} />
                 </details>
               ))}
               <button className="pill" onClick={() => resume(true)}>

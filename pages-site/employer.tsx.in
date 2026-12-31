@@ -1,0 +1,34 @@
+const directory = "/resume-portfolio-collection/assets/";
+const companies: Record<string, string> = {
+  "City of Oulu": "oulu",
+  "Oulu Chamber of Commerce": "chamber",
+  "Evaluation & Consulting Services Limited (Econs)": "econs",
+  "ARS Bangladesh": "ars",
+};
+
+export function Employer({ title }: { title: string }) {
+  const name = title.split(" · ")[0];
+  const logo = companies[name];
+  return logo ? (
+    <img
+      className="employer"
+      src={directory + logo + ".webp"}
+      alt=""
+      width="90"
+      height="72"
+    />
+  ) : null;
+}
+
+export function Workplace({ title }: { title: string }) {
+  return title.startsWith("City of Oulu ·") ? (
+    <img
+      className="workplace"
+      loading="lazy"
+      src={directory + "city-hall.webp"}
+      alt="Oulu City Hall"
+      width="1100"
+      height="732"
+    />
+  ) : null;
+}

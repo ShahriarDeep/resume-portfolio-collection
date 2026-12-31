@@ -1,11 +1,16 @@
 "use client";
 import { useEffect, useState, useRef } from "react";
+import { Employer, Workplace } from "./employer";
 import { View } from "./view";
 import { clean, schema, designs } from "./model";
 import data from "../sample.json";
 
 const profile = clean(schema.parse(data));
-const templates = ["Nordic", ...designs];
+const preferred = ["Nordic", "Stack", "Folio"];
+const templates = [
+  ...preferred,
+  ...designs.filter((t) => !preferred.includes(t)),
+];
 const sections = profile.sections.filter((s) => s.items.length);
 const base = "/resume-portfolio-collection/";
 const key = "nasif-resume-design";
@@ -63,6 +68,7 @@ function Nordic({ active }: { active: string }) {
                         alt=""
                       />
                     )}
+                    {s.kind === "Experience" && <Employer title={a.title} />}
                     {a.date && <div className="cvlabel">{a.date}</div>}
                     {a.title && <h3>{a.title}</h3>}
                     {a.role && <div className="cvrole">{a.role}</div>}
@@ -74,6 +80,9 @@ function Nordic({ active }: { active: string }) {
                           {s.kind === "Projects" ? "project" : "role"}
                         </summary>
                         <p>{a.results}</p>
+                        {s.kind === "Experience" && (
+                          <Workplace title={a.title} />
+                        )}
                       </details>
                     )}
                   </div>
@@ -117,6 +126,7 @@ function Printed() {
           <div>
             {items(kind).map((a, i) => (
               <div className="cvrow" key={i}>
+                {kind === "Experience" && <Employer title={a.title} />}
                 {a.date && <span>{a.date}</span>}
                 {a.title && <h3>{a.title}</h3>}
                 {a.role && <strong>{a.role}</strong>}
@@ -276,7 +286,11 @@ export default function ResumePage({
           {design === "Nordic" ? (
             <Nordic active={active} />
           ) : (
-            <View d={{ ...profile, design, dark, motion: cv && motion }} />
+            <View
+              employer={Employer}
+              workplace={Workplace}
+              d={{ ...profile, design, dark, motion: cv && motion }}
+            />
           )}
         </main>
       </div>

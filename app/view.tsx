@@ -7,7 +7,13 @@ const Scene = dynamic(() => import("./scene"), { ssr: false });
 export function file(id: string, slug?: string) {
   return "/api/studio?file=" + id + (slug ? "&slug=" + slug : "");
 }
-export function View({ d, slug }: { d: Resume; slug?: string }) {
+type WorkImage = React.ComponentType<{title: string}>;
+export function View({ d, slug, employer: Logo, workplace: Office }: {
+  d: Resume;
+  slug?: string;
+  employer?: WorkImage;
+  workplace?: WorkImage;
+}) {
   const reduced = useReducedMotion(),
     [gpu, set] = useState(false);
   useEffect(() => {
@@ -94,6 +100,7 @@ export function View({ d, slug }: { d: Resume; slug?: string }) {
                 <h2>{s.title || s.kind}</h2>
                 {s.items.map((i, j) => (
                   <div className="entry" key={j}>
+                    {Logo && s.kind === "Experience" && <Logo title={i.title} />}
                     <h3>{i.title}</h3>
                     <strong>
                       {[i.role, i.date].filter(Boolean).join(" · ")}
@@ -126,6 +133,7 @@ export function View({ d, slug }: { d: Resume; slug?: string }) {
                           <p>{i.role}</p>
                           <p>{i.tools}</p>
                           <p>{i.results || i.text}</p>
+                          {Office && s.kind === "Experience" && <Office title={i.title} />}
                           {i.link && <a href={i.link}>Project link</a>}{" "}
                           {i.video && <a href={i.video}>Watch video</a>}
                           {i.files.map((f, k) => (

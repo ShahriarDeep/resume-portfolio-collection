@@ -602,3 +602,76 @@
     scale: 1 1;
   }
 }
+
+/* The marks sit on white so the logo colors survive either theme. */
+.employer {
+  object-fit: contain;
+  width: 92px;
+  height: 76px;
+  padding: 8px;
+  border-radius: 12px;
+  background: white;
+  box-shadow: 0 0 0 1px #12332c18;
+}
+.story #experience summary {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  column-gap: 22px;
+  align-items: center;
+}
+.story #experience .employer {
+  grid-row: 1 / 4;
+}
+.story #experience strong {
+  margin: 10px 0 6px;
+}
+.cvitem .employer,
+.paper .employer {
+  float: right;
+  margin: 0 0 14px 18px;
+}
+.cvitem:has(.employer),
+.paper .entry:has(.employer) {
+  display: flow-root;
+}
+.workplace {
+  width: 100%;
+  max-height: 420px;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 14px;
+  margin: 22px 0 0;
+}
+@media (max-width: 650px) {
+  .story #experience summary {
+    display: block;
+    padding-right: 26px;
+  }
+  .story #experience .employer {
+    margin-bottom: 16px;
+  }
+  .employer {
+    width: 76px;
+    height: 62px;
+    padding: 6px;
+  }
+  .cvitem .employer,
+  .paper .employer {
+    float: none;
+    margin: 0 0 14px;
+  }
+}
+@media print {
+  .cvprint .employer {
+    float: left;
+    width: 37pt;
+    height: 27pt;
+    padding: 2pt;
+    margin: 0 8pt 0 0;
+    box-shadow: none;
+    border-radius: 0;
+  }
+  .printExperience p {
+    clear: both;
+  }
+}
