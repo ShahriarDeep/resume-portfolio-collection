@@ -1,4 +1,4 @@
-:HL["/resume-portfolio-collection/_next/static/css/88481a52df2283ef.css","style"]
+:HL["/resume-portfolio-collection/_next/static/css/8fa8030c5fb5fdbd.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"_not-found","h":96,"c":"$Q2"}]]
-0:{"b":"ru5vLvOZkN7Zm3prZWi4-","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"fwR3IaL9xdcBmYslUxg_y","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
